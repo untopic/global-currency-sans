@@ -1,0 +1,436 @@
+symbol,codepoints,group,name,currencies / use,in_font
+$,U+0024,Unicode currency sign (Sc),Dollar / peso,"USD, CAD, AUD, NZD, HKD, SGD, MXN, ARS, CLP, COP, ... (30+ currencies)",True
+¢,U+00A2,Unicode currency sign (Sc),Cent,1/100 of dollar and other units,True
+£,U+00A3,Unicode currency sign (Sc),Pound,"GBP, EGP, FKP, GIP, SHP, SSP, SYP, LBP",True
+¤,U+00A4,Unicode currency sign (Sc),Generic currency sign,placeholder when no specific sign is available,True
+¥,U+00A5,Unicode currency sign (Sc),Yen / yuan,"JPY, CNY",True
+֏,U+058F,Unicode currency sign (Sc),Armenian dram,AMD,True
+؋,U+060B,Unicode currency sign (Sc),Afghani,AFN,True
+߾,U+07FE,Unicode currency sign (Sc),N'Ko dorome,"West African dorome (5 CFA francs), N'Ko script",True
+߿,U+07FF,Unicode currency sign (Sc),N'Ko taman,"West African taman, N'Ko script",True
+৲,U+09F2,Unicode currency sign (Sc),Bengali rupee mark,historic Bengali rupee,True
+৳,U+09F3,Unicode currency sign (Sc),Bengali rupee / taka,BDT,True
+৻,U+09FB,Unicode currency sign (Sc),Bengali ganda mark,historic Bengali currency unit,True
+૱,U+0AF1,Unicode currency sign (Sc),Gujarati rupee,historic Gujarati rupee,True
+௹,U+0BF9,Unicode currency sign (Sc),Tamil rupee,Tamil rupee,True
+฿,U+0E3F,Unicode currency sign (Sc),Thai baht,THB,True
+៛,U+17DB,Unicode currency sign (Sc),Khmer riel,KHR,True
+₠,U+20A0,Unicode currency sign (Sc),Euro-currency (ECU),historic European Currency Unit,False
+₡,U+20A1,Unicode currency sign (Sc),Colón,"CRC, historic SVC",True
+₢,U+20A2,Unicode currency sign (Sc),Cruzeiro,historic Brazilian cruzeiro,True
+₣,U+20A3,Unicode currency sign (Sc),French franc,historic FRF,True
+₤,U+20A4,Unicode currency sign (Sc),Lira,historic Italian lira; sometimes used for GBP,True
+₥,U+20A5,Unicode currency sign (Sc),Mill,1/1000 of a dollar,True
+₦,U+20A6,Unicode currency sign (Sc),Naira,NGN,True
+₧,U+20A7,Unicode currency sign (Sc),Peseta,historic ESP,True
+₨,U+20A8,Unicode currency sign (Sc),Rupee,"PKR, LKR, MUR, NPR, SCR",True
+₩,U+20A9,Unicode currency sign (Sc),Won,"KRW, KPW",True
+₪,U+20AA,Unicode currency sign (Sc),New shekel,ILS,True
+₫,U+20AB,Unicode currency sign (Sc),Dong,VND,True
+€,U+20AC,Unicode currency sign (Sc),Euro,EUR,True
+₭,U+20AD,Unicode currency sign (Sc),Kip,LAK,True
+₮,U+20AE,Unicode currency sign (Sc),Tugrik,MNT,True
+₯,U+20AF,Unicode currency sign (Sc),Drachma,historic GRD,True
+₰,U+20B0,Unicode currency sign (Sc),German penny (pfennig),historic,True
+₱,U+20B1,Unicode currency sign (Sc),Peso,"PHP, historic CUP",True
+₲,U+20B2,Unicode currency sign (Sc),Guarani,PYG,True
+₳,U+20B3,Unicode currency sign (Sc),Austral,historic ARA; also used for Cardano (ADA),True
+₴,U+20B4,Unicode currency sign (Sc),Hryvnia,UAH,True
+₵,U+20B5,Unicode currency sign (Sc),Cedi,GHS,True
+₶,U+20B6,Unicode currency sign (Sc),Livre tournois,historic French livre,True
+₷,U+20B7,Unicode currency sign (Sc),Spesmilo,historic Esperanto currency,True
+₸,U+20B8,Unicode currency sign (Sc),Tenge,KZT,True
+₹,U+20B9,Unicode currency sign (Sc),Indian rupee,INR,True
+₺,U+20BA,Unicode currency sign (Sc),Turkish lira,TRY,True
+₻,U+20BB,Unicode currency sign (Sc),Nordic mark,historic Danish/Norwegian mark,True
+₼,U+20BC,Unicode currency sign (Sc),Manat,AZN,True
+₽,U+20BD,Unicode currency sign (Sc),Ruble,RUB,True
+₾,U+20BE,Unicode currency sign (Sc),Lari,GEL,True
+₿,U+20BF,Unicode currency sign (Sc),Bitcoin,BTC,True
+⃀,U+20C0,Unicode currency sign (Sc),Som,KGS,True
+⃁,U+20C1,Unicode currency sign (Sc),Saudi riyal,SAR (Unicode 17.0),True
+⃂,U+20C2,Unicode currency sign (Sc),Rufiyaa,MVR (Unicode 18.0),True
+⃃,U+20C3,Unicode currency sign (Sc),UAE dirham,AED (Unicode 18.0),True
+⃄,U+20C4,Unicode currency sign (Sc),Omani rial,OMR (Unicode 18.0),True
+꠸,U+A838,Unicode currency sign (Sc),North Indic rupee mark,historic North Indic accounting,True
+﷼,U+FDFC,Unicode currency sign (Sc),Rial,"IRR, YER, historic OMR/SAR usage",True
+﹩,U+FE69,Unicode currency sign (Sc),Small dollar,compatibility form,True
+＄,U+FF04,Unicode currency sign (Sc),Full-width dollar,East Asian full-width form,True
+￠,U+FFE0,Unicode currency sign (Sc),Full-width cent,East Asian full-width form,True
+￡,U+FFE1,Unicode currency sign (Sc),Full-width pound,East Asian full-width form,True
+￥,U+FFE5,Unicode currency sign (Sc),Full-width yen,East Asian full-width form,True
+￦,U+FFE6,Unicode currency sign (Sc),Full-width won,East Asian full-width form,True
+𑿝,U+11FDD,Unicode currency sign (Sc),Tamil kaacu,historic Tamil coin,True
+𑿞,U+11FDE,Unicode currency sign (Sc),Tamil panam,historic Tamil coin,True
+𑿟,U+11FDF,Unicode currency sign (Sc),Tamil pon,historic Tamil gold coin,True
+𑿠,U+11FE0,Unicode currency sign (Sc),Tamil varaakan,historic Tamil pagoda coin,True
+𞋿,U+1E2FF,Unicode currency sign (Sc),Wancho ngun,Wancho currency sign,True
+𞲰,U+1ECB0,Unicode currency sign (Sc),Indic Siyaq rupee mark,historic Indic Siyaq accounting,True
+ƒ,U+0192,Other currency sign,Florin / guilder,"AWG, historic ANG and NLG",True
+ℳ,U+2133,Other currency sign,Mark (Reichsmark),historic German mark,True
+Ξ,U+039E,Other currency sign,Ether (Greek Xi),ETH,True
+Ł,U+0141,Other currency sign,Litecoin,LTC,True
+ɱ,U+0271,Other currency sign,Monero,XMR,True
+Ð,U+00D0,Other currency sign,Dogecoin,DOGE,True
+Đ,U+0110,Other currency sign,Dong (letter form),"VND, alternate to ₫",True
+元,U+5143,Other currency sign,Yuan (CJK ideograph),"CNY, HKD, TWD, MOP",True
+圆,U+5706,Other currency sign,"Yuan, simplified (CJK ideograph)",CNY,True
+圓,U+5713,Other currency sign,"Yuan, traditional (CJK ideograph)","TWD, HKD, MOP",True
+円,U+5186,Other currency sign,Yen (CJK ideograph),JPY,True
+銭,U+92AD,Other currency sign,Sen (CJK ideograph),1/100 yen,True
+角,U+89D2,Other currency sign,Jiao (CJK ideograph),1/10 yuan,True
+块,U+5757,Other currency sign,Kuai (CJK ideograph),colloquial yuan,True
+원,U+C6D0,Other currency sign,Won (Hangul),"KRW, KPW",True
+전,U+C804,Other currency sign,Jeon (Hangul),1/100 won,True
+࢐,U+0890,Other currency sign,Arabic pound mark above,"Egyptian / Sudanese pound, Arabic script",True
+࢑,U+0891,Other currency sign,Arabic piastre mark above,"Egyptian piastre, Arabic script",True
+৴,U+09F4,Other currency sign,Bengali currency numerator one,historic Bengali fractions,True
+৵,U+09F5,Other currency sign,Bengali currency numerator two,historic Bengali fractions,True
+৶,U+09F6,Other currency sign,Bengali currency numerator three,historic Bengali fractions,True
+৷,U+09F7,Other currency sign,Bengali currency numerator four,historic Bengali fractions,True
+৸,U+09F8,Other currency sign,Bengali currency numerator one less than the denominator,historic Bengali fractions,True
+৹,U+09F9,Other currency sign,Bengali currency denominator sixteen,historic Bengali fractions,True
+🄏,U+1F10F,Other currency sign,Circled dollar sign with overlaid backslash,'no charge' / free,True
+⃃,U+20C3,ISO 4217 (active),UAE dirham,AED,True
+د.إ,U+062F U+002E U+0625,ISO 4217 (active),UAE dirham,AED,True
+Dh,U+0044 U+0068,ISO 4217 (active),UAE dirham,AED,True
+Dhs,U+0044 U+0068 U+0073,ISO 4217 (active),UAE dirham,AED,True
+AED,U+0041 U+0045 U+0044,ISO 4217 (active),UAE dirham,AED,True
+؋,U+060B,ISO 4217 (active),Afghan afghani,AFN,True
+Af,U+0041 U+0066,ISO 4217 (active),Afghan afghani,AFN,True
+Afs,U+0041 U+0066 U+0073,ISO 4217 (active),Afghan afghani,AFN,True
+L,U+004C,ISO 4217 (active),Albanian lek,ALL,True
+Lek,U+004C U+0065 U+006B,ISO 4217 (active),Albanian lek,ALL,True
+֏,U+058F,ISO 4217 (active),Armenian dram,AMD,True
+դր.,U+0564 U+0580 U+002E,ISO 4217 (active),Armenian dram,AMD,True
+դր,U+0564 U+0580,ISO 4217 (active),Armenian dram,AMD,True
+Kz,U+004B U+007A,ISO 4217 (active),Angolan kwanza,AOA,True
+$,U+0024,ISO 4217 (active),Argentine peso,ARS,True
+AR$,U+0041 U+0052 U+0024,ISO 4217 (active),Argentine peso,ARS,True
+$,U+0024,ISO 4217 (active),Australian dollar,AUD,True
+A$,U+0041 U+0024,ISO 4217 (active),Australian dollar,AUD,True
+AU$,U+0041 U+0055 U+0024,ISO 4217 (active),Australian dollar,AUD,True
+ƒ,U+0192,ISO 4217 (active),Aruban florin,AWG,True
+Afl.,U+0041 U+0066 U+006C U+002E,ISO 4217 (active),Aruban florin,AWG,True
+₼,U+20BC,ISO 4217 (active),Azerbaijani manat,AZN,True
+KM,U+004B U+004D,ISO 4217 (active),Convertible mark,BAM,True
+КМ,U+041A U+041C,ISO 4217 (active),Convertible mark,BAM,True
+$,U+0024,ISO 4217 (active),Barbados dollar,BBD,True
+Bds$,U+0042 U+0064 U+0073 U+0024,ISO 4217 (active),Barbados dollar,BBD,True
+৳,U+09F3,ISO 4217 (active),Bangladeshi taka,BDT,True
+Tk,U+0054 U+006B,ISO 4217 (active),Bangladeshi taka,BDT,True
+.د.ب,U+002E U+062F U+002E U+0628,ISO 4217 (active),Bahraini dinar,BHD,True
+BD,U+0042 U+0044,ISO 4217 (active),Bahraini dinar,BHD,True
+FBu,U+0046 U+0042 U+0075,ISO 4217 (active),Burundian franc,BIF,True
+$,U+0024,ISO 4217 (active),Bermudian dollar,BMD,True
+BD$,U+0042 U+0044 U+0024,ISO 4217 (active),Bermudian dollar,BMD,True
+$,U+0024,ISO 4217 (active),Brunei dollar,BND,True
+B$,U+0042 U+0024,ISO 4217 (active),Brunei dollar,BND,True
+Bs,U+0042 U+0073,ISO 4217 (active),Boliviano,BOB,True
+Bs.,U+0042 U+0073 U+002E,ISO 4217 (active),Boliviano,BOB,True
+R$,U+0052 U+0024,ISO 4217 (active),Brazilian real,BRL,True
+$,U+0024,ISO 4217 (active),Bahamian dollar,BSD,True
+B$,U+0042 U+0024,ISO 4217 (active),Bahamian dollar,BSD,True
+Nu.,U+004E U+0075 U+002E,ISO 4217 (active),Bhutanese ngultrum,BTN,True
+Nu,U+004E U+0075,ISO 4217 (active),Bhutanese ngultrum,BTN,True
+P,U+0050,ISO 4217 (active),Botswana pula,BWP,True
+Br,U+0042 U+0072,ISO 4217 (active),Belarusian ruble,BYN,True
+руб.,U+0440 U+0443 U+0431 U+002E,ISO 4217 (active),Belarusian ruble,BYN,True
+$,U+0024,ISO 4217 (active),Belize dollar,BZD,True
+BZ$,U+0042 U+005A U+0024,ISO 4217 (active),Belize dollar,BZD,True
+$,U+0024,ISO 4217 (active),Canadian dollar,CAD,True
+CA$,U+0043 U+0041 U+0024,ISO 4217 (active),Canadian dollar,CAD,True
+C$,U+0043 U+0024,ISO 4217 (active),Canadian dollar,CAD,True
+FC,U+0046 U+0043,ISO 4217 (active),Congolese franc,CDF,True
+Fr.,U+0046 U+0072 U+002E,ISO 4217 (active),Swiss franc,CHF,True
+CHF,U+0043 U+0048 U+0046,ISO 4217 (active),Swiss franc,CHF,True
+SFr.,U+0053 U+0046 U+0072 U+002E,ISO 4217 (active),Swiss franc,CHF,True
+$,U+0024,ISO 4217 (active),Chilean peso,CLP,True
+CLP$,U+0043 U+004C U+0050 U+0024,ISO 4217 (active),Chilean peso,CLP,True
+¥,U+00A5,ISO 4217 (active),Renminbi (yuan),CNY,True
+元,U+5143,ISO 4217 (active),Renminbi (yuan),CNY,True
+圆,U+5706,ISO 4217 (active),Renminbi (yuan),CNY,True
+CN¥,U+0043 U+004E U+00A5,ISO 4217 (active),Renminbi (yuan),CNY,True
+RMB,U+0052 U+004D U+0042,ISO 4217 (active),Renminbi (yuan),CNY,True
+$,U+0024,ISO 4217 (active),Colombian peso,COP,True
+COL$,U+0043 U+004F U+004C U+0024,ISO 4217 (active),Colombian peso,COP,True
+₡,U+20A1,ISO 4217 (active),Costa Rican colón,CRC,True
+$,U+0024,ISO 4217 (active),Cuban peso,CUP,True
+₱,U+20B1,ISO 4217 (active),Cuban peso,CUP,True
+$MN,U+0024 U+004D U+004E,ISO 4217 (active),Cuban peso,CUP,True
+$,U+0024,ISO 4217 (active),Cape Verdean escudo,CVE,True
+Esc,U+0045 U+0073 U+0063,ISO 4217 (active),Cape Verdean escudo,CVE,True
+CVE,U+0043 U+0056 U+0045,ISO 4217 (active),Cape Verdean escudo,CVE,True
+Kč,U+004B U+010D,ISO 4217 (active),Czech koruna,CZK,True
+Fdj,U+0046 U+0064 U+006A,ISO 4217 (active),Djiboutian franc,DJF,True
+kr.,U+006B U+0072 U+002E,ISO 4217 (active),Danish krone,DKK,True
+kr,U+006B U+0072,ISO 4217 (active),Danish krone,DKK,True
+RD$,U+0052 U+0044 U+0024,ISO 4217 (active),Dominican peso,DOP,True
+$,U+0024,ISO 4217 (active),Dominican peso,DOP,True
+د.ج,U+062F U+002E U+062C,ISO 4217 (active),Algerian dinar,DZD,True
+دج,U+062F U+062C,ISO 4217 (active),Algerian dinar,DZD,True
+DA,U+0044 U+0041,ISO 4217 (active),Algerian dinar,DZD,True
+E£,U+0045 U+00A3,ISO 4217 (active),Egyptian pound,EGP,True
+ج.م,U+062C U+002E U+0645,ISO 4217 (active),Egyptian pound,EGP,True
+£,U+00A3,ISO 4217 (active),Egyptian pound,EGP,True
+Nfk,U+004E U+0066 U+006B,ISO 4217 (active),Eritrean nakfa,ERN,True
+Nkf,U+004E U+006B U+0066,ISO 4217 (active),Eritrean nakfa,ERN,True
+Br,U+0042 U+0072,ISO 4217 (active),Ethiopian birr,ETB,True
+ብር,U+1265 U+122D,ISO 4217 (active),Ethiopian birr,ETB,True
+€,U+20AC,ISO 4217 (active),Euro,EUR,True
+$,U+0024,ISO 4217 (active),Fiji dollar,FJD,True
+FJ$,U+0046 U+004A U+0024,ISO 4217 (active),Fiji dollar,FJD,True
+£,U+00A3,ISO 4217 (active),Falkland Islands pound,FKP,True
+FK£,U+0046 U+004B U+00A3,ISO 4217 (active),Falkland Islands pound,FKP,True
+£,U+00A3,ISO 4217 (active),Pound sterling,GBP,True
+₾,U+20BE,ISO 4217 (active),Georgian lari,GEL,True
+ლ,U+10DA,ISO 4217 (active),Georgian lari,GEL,True
+ლარი,U+10DA U+10D0 U+10E0 U+10D8,ISO 4217 (active),Georgian lari,GEL,True
+₵,U+20B5,ISO 4217 (active),Ghanaian cedi,GHS,True
+GH₵,U+0047 U+0048 U+20B5,ISO 4217 (active),Ghanaian cedi,GHS,True
+GH¢,U+0047 U+0048 U+00A2,ISO 4217 (active),Ghanaian cedi,GHS,True
+£,U+00A3,ISO 4217 (active),Gibraltar pound,GIP,True
+D,U+0044,ISO 4217 (active),Gambian dalasi,GMD,True
+FG,U+0046 U+0047,ISO 4217 (active),Guinean franc,GNF,True
+GFr,U+0047 U+0046 U+0072,ISO 4217 (active),Guinean franc,GNF,True
+Q,U+0051,ISO 4217 (active),Guatemalan quetzal,GTQ,True
+$,U+0024,ISO 4217 (active),Guyanese dollar,GYD,True
+G$,U+0047 U+0024,ISO 4217 (active),Guyanese dollar,GYD,True
+$,U+0024,ISO 4217 (active),Hong Kong dollar,HKD,True
+HK$,U+0048 U+004B U+0024,ISO 4217 (active),Hong Kong dollar,HKD,True
+元,U+5143,ISO 4217 (active),Hong Kong dollar,HKD,True
+圓,U+5713,ISO 4217 (active),Hong Kong dollar,HKD,True
+L,U+004C,ISO 4217 (active),Honduran lempira,HNL,True
+G,U+0047,ISO 4217 (active),Haitian gourde,HTG,True
+Ft,U+0046 U+0074,ISO 4217 (active),Hungarian forint,HUF,True
+ft,U+0066 U+0074,ISO 4217 (active),Hungarian forint,HUF,True
+Rp,U+0052 U+0070,ISO 4217 (active),Indonesian rupiah,IDR,True
+₪,U+20AA,ISO 4217 (active),Israeli new shekel,ILS,True
+ש״ח,U+05E9 U+05F4 U+05D7,ISO 4217 (active),Israeli new shekel,ILS,True
+₹,U+20B9,ISO 4217 (active),Indian rupee,INR,True
+Rs,U+0052 U+0073,ISO 4217 (active),Indian rupee,INR,True
+ع.د,U+0639 U+002E U+062F,ISO 4217 (active),Iraqi dinar,IQD,True
+IQD,U+0049 U+0051 U+0044,ISO 4217 (active),Iraqi dinar,IQD,True
+﷼,U+FDFC,ISO 4217 (active),Iranian rial,IRR,True
+ریال,U+0631 U+06CC U+0627 U+0644,ISO 4217 (active),Iranian rial,IRR,True
+تومان,U+062A U+0648 U+0645 U+0627 U+0646,ISO 4217 (active),Iranian rial,IRR,True
+kr,U+006B U+0072,ISO 4217 (active),Icelandic króna,ISK,True
+Íkr,U+00CD U+006B U+0072,ISO 4217 (active),Icelandic króna,ISK,True
+$,U+0024,ISO 4217 (active),Jamaican dollar,JMD,True
+J$,U+004A U+0024,ISO 4217 (active),Jamaican dollar,JMD,True
+د.ا,U+062F U+002E U+0627,ISO 4217 (active),Jordanian dinar,JOD,True
+دينار,U+062F U+064A U+0646 U+0627 U+0631,ISO 4217 (active),Jordanian dinar,JOD,True
+ينار,U+064A U+0646 U+0627 U+0631,ISO 4217 (active),Jordanian dinar,JOD,True
+JD,U+004A U+0044,ISO 4217 (active),Jordanian dinar,JOD,True
+¥,U+00A5,ISO 4217 (active),Japanese yen,JPY,True
+円,U+5186,ISO 4217 (active),Japanese yen,JPY,True
+￥,U+FFE5,ISO 4217 (active),Japanese yen,JPY,True
+KSh,U+004B U+0053 U+0068,ISO 4217 (active),Kenyan shilling,KES,True
+Sh,U+0053 U+0068,ISO 4217 (active),Kenyan shilling,KES,True
+⃀,U+20C0,ISO 4217 (active),Kyrgyz som,KGS,True
+сом,U+0441 U+043E U+043C,ISO 4217 (active),Kyrgyz som,KGS,True
+som,U+0073 U+006F U+006D,ISO 4217 (active),Kyrgyz som,KGS,True
+៛,U+17DB,ISO 4217 (active),Cambodian riel,KHR,True
+CF,U+0043 U+0046,ISO 4217 (active),Comorian franc,KMF,True
+₩,U+20A9,ISO 4217 (active),North Korean won,KPW,True
+원,U+C6D0,ISO 4217 (active),North Korean won,KPW,True
+₩,U+20A9,ISO 4217 (active),South Korean won,KRW,True
+원,U+C6D0,ISO 4217 (active),South Korean won,KRW,True
+￦,U+FFE6,ISO 4217 (active),South Korean won,KRW,True
+د.ك,U+062F U+002E U+0643,ISO 4217 (active),Kuwaiti dinar,KWD,True
+ك,U+0643,ISO 4217 (active),Kuwaiti dinar,KWD,True
+KD,U+004B U+0044,ISO 4217 (active),Kuwaiti dinar,KWD,True
+$,U+0024,ISO 4217 (active),Cayman Islands dollar,KYD,True
+CI$,U+0043 U+0049 U+0024,ISO 4217 (active),Cayman Islands dollar,KYD,True
+₸,U+20B8,ISO 4217 (active),Kazakhstani tenge,KZT,True
+₭,U+20AD,ISO 4217 (active),Lao kip,LAK,True
+₭N,U+20AD U+004E,ISO 4217 (active),Lao kip,LAK,True
+ل.ل,U+0644 U+002E U+0644,ISO 4217 (active),Lebanese pound,LBP,True
+LL,U+004C U+004C,ISO 4217 (active),Lebanese pound,LBP,True
+£,U+00A3,ISO 4217 (active),Lebanese pound,LBP,True
+Rs,U+0052 U+0073,ISO 4217 (active),Sri Lankan rupee,LKR,True
+රු,U+0DBB U+0DD4,ISO 4217 (active),Sri Lankan rupee,LKR,True
+ரூ,U+0BB0 U+0BC2,ISO 4217 (active),Sri Lankan rupee,LKR,True
+₨,U+20A8,ISO 4217 (active),Sri Lankan rupee,LKR,True
+$,U+0024,ISO 4217 (active),Liberian dollar,LRD,True
+L$,U+004C U+0024,ISO 4217 (active),Liberian dollar,LRD,True
+LD$,U+004C U+0044 U+0024,ISO 4217 (active),Liberian dollar,LRD,True
+L,U+004C,ISO 4217 (active),Lesotho loti,LSL,True
+M,U+004D,ISO 4217 (active),Lesotho loti,LSL,True
+ل.د,U+0644 U+002E U+062F,ISO 4217 (active),Libyan dinar,LYD,True
+LD,U+004C U+0044,ISO 4217 (active),Libyan dinar,LYD,True
+د.م.,U+062F U+002E U+0645 U+002E,ISO 4217 (active),Moroccan dirham,MAD,True
+DH,U+0044 U+0048,ISO 4217 (active),Moroccan dirham,MAD,True
+Dh,U+0044 U+0068,ISO 4217 (active),Moroccan dirham,MAD,True
+L,U+004C,ISO 4217 (active),Moldovan leu,MDL,True
+lei,U+006C U+0065 U+0069,ISO 4217 (active),Moldovan leu,MDL,True
+Ar,U+0041 U+0072,ISO 4217 (active),Malagasy ariary,MGA,True
+ден,U+0434 U+0435 U+043D,ISO 4217 (active),Macedonian denar,MKD,True
+den,U+0064 U+0065 U+006E,ISO 4217 (active),Macedonian denar,MKD,True
+K,U+004B,ISO 4217 (active),Myanmar kyat,MMK,True
+Ks,U+004B U+0073,ISO 4217 (active),Myanmar kyat,MMK,True
+₮,U+20AE,ISO 4217 (active),Mongolian tögrög,MNT,True
+MOP$,U+004D U+004F U+0050 U+0024,ISO 4217 (active),Macanese pataca,MOP,True
+$,U+0024,ISO 4217 (active),Macanese pataca,MOP,True
+圓,U+5713,ISO 4217 (active),Macanese pataca,MOP,True
+UM,U+0055 U+004D,ISO 4217 (active),Mauritanian ouguiya,MRU,True
+₨,U+20A8,ISO 4217 (active),Mauritian rupee,MUR,True
+Rs,U+0052 U+0073,ISO 4217 (active),Mauritian rupee,MUR,True
+⃂,U+20C2,ISO 4217 (active),Maldivian rufiyaa,MVR,True
+Rf,U+0052 U+0066,ISO 4217 (active),Maldivian rufiyaa,MVR,True
+MRf,U+004D U+0052 U+0066,ISO 4217 (active),Maldivian rufiyaa,MVR,True
+ރ.,U+0783 U+002E,ISO 4217 (active),Maldivian rufiyaa,MVR,True
+MK,U+004D U+004B,ISO 4217 (active),Malawian kwacha,MWK,True
+K,U+004B,ISO 4217 (active),Malawian kwacha,MWK,True
+$,U+0024,ISO 4217 (active),Mexican peso,MXN,True
+MX$,U+004D U+0058 U+0024,ISO 4217 (active),Mexican peso,MXN,True
+Mex$,U+004D U+0065 U+0078 U+0024,ISO 4217 (active),Mexican peso,MXN,True
+RM,U+0052 U+004D,ISO 4217 (active),Malaysian ringgit,MYR,True
+MT,U+004D U+0054,ISO 4217 (active),Mozambican metical,MZN,True
+MTn,U+004D U+0054 U+006E,ISO 4217 (active),Mozambican metical,MZN,True
+$,U+0024,ISO 4217 (active),Namibian dollar,NAD,True
+N$,U+004E U+0024,ISO 4217 (active),Namibian dollar,NAD,True
+₦,U+20A6,ISO 4217 (active),Nigerian naira,NGN,True
+C$,U+0043 U+0024,ISO 4217 (active),Nicaraguan córdoba,NIO,True
+kr,U+006B U+0072,ISO 4217 (active),Norwegian krone,NOK,True
+रु,U+0930 U+0941,ISO 4217 (active),Nepalese rupee,NPR,True
+Rs,U+0052 U+0073,ISO 4217 (active),Nepalese rupee,NPR,True
+₨,U+20A8,ISO 4217 (active),Nepalese rupee,NPR,True
+$,U+0024,ISO 4217 (active),New Zealand dollar,NZD,True
+NZ$,U+004E U+005A U+0024,ISO 4217 (active),New Zealand dollar,NZD,True
+⃄,U+20C4,ISO 4217 (active),Omani rial,OMR,True
+ر.ع.,U+0631 U+002E U+0639 U+002E,ISO 4217 (active),Omani rial,OMR,True
+ر.ع,U+0631 U+002E U+0639,ISO 4217 (active),Omani rial,OMR,True
+RO,U+0052 U+004F,ISO 4217 (active),Omani rial,OMR,True
+B/.,U+0042 U+002F U+002E,ISO 4217 (active),Panamanian balboa,PAB,True
+S/,U+0053 U+002F,ISO 4217 (active),Peruvian sol,PEN,True
+S/.,U+0053 U+002F U+002E,ISO 4217 (active),Peruvian sol,PEN,True
+K,U+004B,ISO 4217 (active),Papua New Guinean kina,PGK,True
+₱,U+20B1,ISO 4217 (active),Philippine peso,PHP,True
+Rs,U+0052 U+0073,ISO 4217 (active),Pakistani rupee,PKR,True
+₨,U+20A8,ISO 4217 (active),Pakistani rupee,PKR,True
+روپیہ,U+0631 U+0648 U+067E U+06CC U+06C1,ISO 4217 (active),Pakistani rupee,PKR,True
+zł,U+007A U+0142,ISO 4217 (active),Polish złoty,PLN,True
+₲,U+20B2,ISO 4217 (active),Paraguayan guaraní,PYG,True
+ر.ق,U+0631 U+002E U+0642,ISO 4217 (active),Qatari riyal,QAR,True
+QR,U+0051 U+0052,ISO 4217 (active),Qatari riyal,QAR,True
+lei,U+006C U+0065 U+0069,ISO 4217 (active),Romanian leu,RON,True
+дин.,U+0434 U+0438 U+043D U+002E,ISO 4217 (active),Serbian dinar,RSD,True
+din.,U+0064 U+0069 U+006E U+002E,ISO 4217 (active),Serbian dinar,RSD,True
+RSD,U+0052 U+0053 U+0044,ISO 4217 (active),Serbian dinar,RSD,True
+₽,U+20BD,ISO 4217 (active),Russian ruble,RUB,True
+руб.,U+0440 U+0443 U+0431 U+002E,ISO 4217 (active),Russian ruble,RUB,True
+FRw,U+0046 U+0052 U+0077,ISO 4217 (active),Rwandan franc,RWF,True
+R₣,U+0052 U+20A3,ISO 4217 (active),Rwandan franc,RWF,True
+RF,U+0052 U+0046,ISO 4217 (active),Rwandan franc,RWF,True
+⃁,U+20C1,ISO 4217 (active),Saudi riyal,SAR,True
+ر.س,U+0631 U+002E U+0633,ISO 4217 (active),Saudi riyal,SAR,True
+SR,U+0053 U+0052,ISO 4217 (active),Saudi riyal,SAR,True
+﷼,U+FDFC,ISO 4217 (active),Saudi riyal,SAR,True
+$,U+0024,ISO 4217 (active),Solomon Islands dollar,SBD,True
+SI$,U+0053 U+0049 U+0024,ISO 4217 (active),Solomon Islands dollar,SBD,True
+₨,U+20A8,ISO 4217 (active),Seychelles rupee,SCR,True
+SR,U+0053 U+0052,ISO 4217 (active),Seychelles rupee,SCR,True
+SRe,U+0053 U+0052 U+0065,ISO 4217 (active),Seychelles rupee,SCR,True
+ج.س.,U+062C U+002E U+0633 U+002E,ISO 4217 (active),Sudanese pound,SDG,True
+LS,U+004C U+0053,ISO 4217 (active),Sudanese pound,SDG,True
+SDG,U+0053 U+0044 U+0047,ISO 4217 (active),Sudanese pound,SDG,True
+kr,U+006B U+0072,ISO 4217 (active),Swedish krona,SEK,True
+$,U+0024,ISO 4217 (active),Singapore dollar,SGD,True
+S$,U+0053 U+0024,ISO 4217 (active),Singapore dollar,SGD,True
+£,U+00A3,ISO 4217 (active),Saint Helena pound,SHP,True
+Le,U+004C U+0065,ISO 4217 (active),Sierra Leonean leone,SLE,True
+Sh.So.,U+0053 U+0068 U+002E U+0053 U+006F U+002E,ISO 4217 (active),Somali shilling,SOS,True
+Sh,U+0053 U+0068,ISO 4217 (active),Somali shilling,SOS,True
+$,U+0024,ISO 4217 (active),Surinamese dollar,SRD,True
+Sr$,U+0053 U+0072 U+0024,ISO 4217 (active),Surinamese dollar,SRD,True
+£,U+00A3,ISO 4217 (active),South Sudanese pound,SSP,True
+SS£,U+0053 U+0053 U+00A3,ISO 4217 (active),South Sudanese pound,SSP,True
+Db,U+0044 U+0062,ISO 4217 (active),São Tomé and Príncipe dobra,STN,True
+₡,U+20A1,ISO 4217 (active),Salvadoran colón,SVC,True
+£S,U+00A3 U+0053,ISO 4217 (active),Syrian pound,SYP,True
+ل.س,U+0644 U+002E U+0633,ISO 4217 (active),Syrian pound,SYP,True
+LS,U+004C U+0053,ISO 4217 (active),Syrian pound,SYP,True
+L,U+004C,ISO 4217 (active),Swazi lilangeni,SZL,True
+E,U+0045,ISO 4217 (active),Swazi lilangeni,SZL,True
+฿,U+0E3F,ISO 4217 (active),Thai baht,THB,True
+SM,U+0053 U+004D,ISO 4217 (active),Tajikistani somoni,TJS,True
+смн,U+0441 U+043C U+043D,ISO 4217 (active),Tajikistani somoni,TJS,True
+TJS,U+0054 U+004A U+0053,ISO 4217 (active),Tajikistani somoni,TJS,True
+m,U+006D,ISO 4217 (active),Turkmen manat,TMT,True
+T,U+0054,ISO 4217 (active),Turkmen manat,TMT,True
+د.ت,U+062F U+002E U+062A,ISO 4217 (active),Tunisian dinar,TND,True
+DT,U+0044 U+0054,ISO 4217 (active),Tunisian dinar,TND,True
+T$,U+0054 U+0024,ISO 4217 (active),Tongan paʻanga,TOP,True
+PT,U+0050 U+0054,ISO 4217 (active),Tongan paʻanga,TOP,True
+₺,U+20BA,ISO 4217 (active),Turkish lira,TRY,True
+TL,U+0054 U+004C,ISO 4217 (active),Turkish lira,TRY,True
+$,U+0024,ISO 4217 (active),Trinidad and Tobago dollar,TTD,True
+TT$,U+0054 U+0054 U+0024,ISO 4217 (active),Trinidad and Tobago dollar,TTD,True
+$,U+0024,ISO 4217 (active),New Taiwan dollar,TWD,True
+NT$,U+004E U+0054 U+0024,ISO 4217 (active),New Taiwan dollar,TWD,True
+元,U+5143,ISO 4217 (active),New Taiwan dollar,TWD,True
+圓,U+5713,ISO 4217 (active),New Taiwan dollar,TWD,True
+TSh,U+0054 U+0053 U+0068,ISO 4217 (active),Tanzanian shilling,TZS,True
+₴,U+20B4,ISO 4217 (active),Ukrainian hryvnia,UAH,True
+грн,U+0433 U+0440 U+043D,ISO 4217 (active),Ukrainian hryvnia,UAH,True
+USh,U+0055 U+0053 U+0068,ISO 4217 (active),Ugandan shilling,UGX,True
+$,U+0024,ISO 4217 (active),United States dollar,USD,True
+US$,U+0055 U+0053 U+0024,ISO 4217 (active),United States dollar,USD,True
+$,U+0024,ISO 4217 (active),Uruguayan peso,UYU,True
+$U,U+0024 U+0055,ISO 4217 (active),Uruguayan peso,UYU,True
+soʻm,U+0073 U+006F U+02BB U+006D,ISO 4217 (active),Uzbekistani soʻm,UZS,True
+сўм,U+0441 U+045E U+043C,ISO 4217 (active),Uzbekistani soʻm,UZS,True
+Bs.,U+0042 U+0073 U+002E,ISO 4217 (active),Venezuelan bolívar soberano,VES,True
+Bs.S,U+0042 U+0073 U+002E U+0053,ISO 4217 (active),Venezuelan bolívar soberano,VES,True
+Bs.D,U+0042 U+0073 U+002E U+0044,ISO 4217 (active),Venezuelan bolívar digital,VED,True
+₫,U+20AB,ISO 4217 (active),Vietnamese đồng,VND,True
+đ,U+0111,ISO 4217 (active),Vietnamese đồng,VND,True
+VT,U+0056 U+0054,ISO 4217 (active),Vanuatu vatu,VUV,True
+WS$,U+0057 U+0053 U+0024,ISO 4217 (active),Samoan tālā,WST,True
+T,U+0054,ISO 4217 (active),Samoan tālā,WST,True
+FCFA,U+0046 U+0043 U+0046 U+0041,ISO 4217 (active),Central African CFA franc,XAF,True
+F.CFA,U+0046 U+002E U+0043 U+0046 U+0041,ISO 4217 (active),Central African CFA franc,XAF,True
+$,U+0024,ISO 4217 (active),East Caribbean dollar,XCD,True
+EC$,U+0045 U+0043 U+0024,ISO 4217 (active),East Caribbean dollar,XCD,True
+Cg,U+0043 U+0067,ISO 4217 (active),Caribbean guilder,XCG,True
+CFA,U+0043 U+0046 U+0041,ISO 4217 (active),West African CFA franc,XOF,True
+F CFA,U+0046 U+0020 U+0043 U+0046 U+0041,ISO 4217 (active),West African CFA franc,XOF,True
+₣,U+20A3,ISO 4217 (active),CFP franc,XPF,True
+F,U+0046,ISO 4217 (active),CFP franc,XPF,True
+XPF,U+0058 U+0050 U+0046,ISO 4217 (active),CFP franc,XPF,True
+﷼,U+FDFC,ISO 4217 (active),Yemeni rial,YER,True
+ر.ي,U+0631 U+002E U+064A,ISO 4217 (active),Yemeni rial,YER,True
+R,U+0052,ISO 4217 (active),South African rand,ZAR,True
+K,U+004B,ISO 4217 (active),Zambian kwacha,ZMW,True
+ZK,U+005A U+004B,ISO 4217 (active),Zambian kwacha,ZMW,True
+ZiG,U+005A U+0069 U+0047,ISO 4217 (active),Zimbabwe Gold,ZWG,True
+ƒ,U+0192,ISO 4217 (withdrawn),Netherlands Antillean guilder,ANG,True
+NAƒ,U+004E U+0041 U+0192,ISO 4217 (withdrawn),Netherlands Antillean guilder,ANG,True
+лв,U+043B U+0432,ISO 4217 (withdrawn),Bulgarian lev,BGN,True
+kn,U+006B U+006E,ISO 4217 (withdrawn),Croatian kuna,HRK,True
+Le,U+004C U+0065,ISO 4217 (withdrawn),Sierra Leonean leone (old),SLL,True
+CUC$,U+0043 U+0055 U+0043 U+0024,ISO 4217 (withdrawn),Cuban convertible peso,CUC,True
+Z$,U+005A U+0024,ISO 4217 (withdrawn),Zimbabwean dollar,ZWL,True
+UM,U+0055 U+004D,ISO 4217 (withdrawn),Mauritanian ouguiya (old),MRO,True
+Db,U+0044 U+0062,ISO 4217 (withdrawn),Dobra (old),STD,True
+₿,U+20BF,Cryptocurrency,Bitcoin,BTC,True
+Ƀ,U+0243,Cryptocurrency,Bitcoin,BTC,True
+Ξ,U+039E,Cryptocurrency,Ether,ETH,True
+Ł,U+0141,Cryptocurrency,Litecoin,LTC,True
+ɱ,U+0271,Cryptocurrency,Monero,XMR,True
+Ð,U+00D0,Cryptocurrency,Dogecoin,DOGE,True
+₳,U+20B3,Cryptocurrency,Cardano,ADA,True
+₮,U+20AE,Cryptocurrency,Tether,USDT,True
+XRP,U+0058 U+0052 U+0050,Cryptocurrency,XRP,XRP,True
+💲,U+1F4B2,Emoji (not in font),Heavy dollar sign,,False
+💱,U+1F4B1,Emoji (not in font),Currency exchange,,False
+💰,U+1F4B0,Emoji (not in font),Money bag,,False
+💴,U+1F4B4,Emoji (not in font),Banknote with yen sign,,False
+💵,U+1F4B5,Emoji (not in font),Banknote with dollar sign,,False
+💶,U+1F4B6,Emoji (not in font),Banknote with euro sign,,False
+💷,U+1F4B7,Emoji (not in font),Banknote with pound sign,,False
+💸,U+1F4B8,Emoji (not in font),Money with wings,,False
+💹,U+1F4B9,Emoji (not in font),Chart with upwards trend and yen sign,,False
+💳,U+1F4B3,Emoji (not in font),Credit card,,False
+🪙,U+1FA99,Emoji (not in font),Coin,,False

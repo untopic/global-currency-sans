@@ -1,0 +1,555 @@
+"""
+Build the preview website into site/.
+
+    site/index.html     the page (data inlined)
+    site/fonts/*.woff2  web fonts (variable + four statics)
+    site/download/*.ttf desktop fonts for the download links
+
+Run after build.py and generate.py:  .venv/bin/python build/site.py
+Preview with a local server (the page loads the fonts by relative URL).
+"""
+import html
+import json
+import os
+import shutil
+import zipfile
+
+from fontTools.ttLib import TTFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+FONTS = os.path.join(ROOT, "fonts")
+NEW = {"U+20C1", "U+20C2", "U+20C3", "U+20C4"}
+STYLES = [(300, "Light"), (400, "Regular"), (700, "Bold"), (900, "Black")]
+
+
+def kb(path):
+    return f"{os.path.getsize(path) / 1024:,.0f} KB"
+
+
+def main():
+    for d in ("fonts", "download"):
+        os.makedirs(os.path.join(SITE, d), exist_ok=True)
+    vf_woff2 = os.path.join(FONTS, "variable", "GlobalCurrencySans.woff2")
+    shutil.copy(vf_woff2, os.path.join(SITE, "fonts", "GlobalCurrencySans-VF.woff2"))
+    sizes = [("Variable (300–900)", kb(vf_woff2))]
+    downloads = [("Variable font", "GlobalCurrencySans-VF.ttf",
+                  os.path.join(FONTS, "variable", "GlobalCurrencySans.ttf"))]
+    for w, s in STYLES:
+        src = os.path.join(FONTS, "static", f"GlobalCurrencySans-{s}.woff2")
+        shutil.copy(src, os.path.join(SITE, "fonts", os.path.basename(src)))
+        sizes.append((f"{s} {w}", kb(src)))
+        downloads.append((f"{s} {w}", f"GlobalCurrencySans-{s}.ttf",
+                          os.path.join(FONTS, "static", f"GlobalCurrencySans-{s}.ttf")))
+    for _, name, src in downloads:
+        shutil.copy(src, os.path.join(SITE, "download", name))
+    shutil.copy(os.path.join(ROOT, "OFL.txt"), os.path.join(SITE, "download", "OFL.txt"))
+    zpath = os.path.join(SITE, "download", "GlobalCurrencySans.zip")
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        z.write(os.path.join(FONTS, "variable", "GlobalCurrencySans.ttf"),
+                "GlobalCurrencySans/variable/GlobalCurrencySans.ttf")
+        z.write(vf_woff2, "GlobalCurrencySans/variable/GlobalCurrencySans.woff2")
+        for _, s in STYLES:
+            for ext in ("ttf", "woff2"):
+                z.write(os.path.join(FONTS, "static", f"GlobalCurrencySans-{s}.{ext}"),
+                        f"GlobalCurrencySans/static/GlobalCurrencySans-{s}.{ext}")
+        z.write(os.path.join(ROOT, "OFL.txt"), "GlobalCurrencySans/OFL.txt")
+
+    vf = TTFont(os.path.join(FONTS, "variable", "GlobalCurrencySans.ttf"))
+    glyph_count = len(vf.getGlyphOrder())
+    cmap_count = len(vf.getBestCmap())
+
+    d = json.load(open(os.path.join(ROOT, "data", "currency-symbols.json"), encoding="utf-8"))
+    groups = [
+        ("Unicode currency signs", [
+            dict(c=r["symbol"], u=r["codepoints"], n=r["unicode_name"].title(), use=r["use"],
+                 new=r["codepoints"] in NEW)
+            for r in d["unicode_currency_symbols"] if r["in_font"]]),
+        ("Other currency signs", [
+            dict(c=r["symbol"], u=r["codepoints"], n=r["label"], use=r["use"])
+            for r in d["other_currency_signs"] if r["in_font"]]),
+        ("Figures", [dict(c=ch, u=f"U+{ord(ch):04X}", n=n, use="")
+                     for ch, n in zip("0123456789.,%+−×÷=",
+                                      ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven",
+                                       "Eight", "Nine", "Full stop", "Comma", "Percent", "Plus",
+                                       "Minus", "Multiply", "Divide", "Equals"])]),
+    ]
+    sc_total = len(d["unicode_currency_symbols"])
+    sc_in = sum(r["in_font"] for r in d["unicode_currency_symbols"])
+    iso_active = sum(1 for r in d["iso_4217"] if r["status"] == "active")
+
+    data_js = json.dumps(dict(groups=groups), ensure_ascii=False)
+    sizes_html = "".join(f"<tr><td>{html.escape(a)}</td><td>{b}</td></tr>" for a, b in sizes)
+    dl_html = "".join(
+        f'<a class="dl" href="download/{n}" download><span>{html.escape(label)}</span>'
+        f'<span class="mute">{kb(src).replace(" KB", "")} KB TTF</span><span aria-hidden="true">↓</span></a>'
+        for label, n, src in downloads)
+    styles_html = "".join(
+        f'<li style="font-weight:{w}"><span>{s}</span><span class="mute">{w}</span></li>' for w, s in STYLES)
+
+    page = TEMPLATE
+    for k, v in {
+        "%%DATA%%": data_js, "%%ZIP%%": kb(zpath), "%%SIZES%%": sizes_html, "%%DOWNLOADS%%": dl_html,
+        "%%STYLES%%": styles_html, "%%GLYPHS%%": f"{glyph_count:,}", "%%CHARS%%": f"{cmap_count:,}",
+        "%%SC_IN%%": str(sc_in), "%%SC_TOTAL%%": str(sc_total), "%%ISO%%": str(iso_active),
+        "%%CAP%%": str(vf["OS/2"].sCapHeight), "%%XH%%": str(vf["OS/2"].sxHeight),
+    }.items():
+        page = page.replace(k, v)
+    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(page)
+    print("site/index.html")
+
+
+TEMPLATE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Currency Sans</title>
+<meta name="description" content="Global Currency Sans by Miguel Medina - Untopic.com (2026): every currency symbol in one sans-serif, in a variable font and four weights.">
+<meta name="author" content="Miguel Medina - Untopic.com">
+<script>
+// apply the saved theme before first paint
+try { const t = localStorage.getItem("gcs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+@font-face { font-family: "GCS"; src: url("fonts/GlobalCurrencySans-VF.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --bg: #ffffff; --fg: #0b0b0c; --mute: #77777e; --line: #e3e3e6; --soft: #f4f4f5;
+  --accent: #0a7d5a; --sel-bg: #0b0b0c; --sel-fg: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --fg: #f4f4f2; --mute: #8b8b92; --line: #26262a; --soft: #121214;
+    --accent: #4fd1a1; --sel-bg: #f4f4f2; --sel-fg: #000000; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --fg: #f4f4f2; --mute: #8b8b92; --line: #26262a; --soft: #121214;
+  --accent: #4fd1a1; --sel-bg: #f4f4f2; --sel-fg: #000000; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.5 Helvetica, "Helvetica Neue", Arial, "GCS", sans-serif; -webkit-font-smoothing: antialiased; transition: background .2s, color .2s; }
+a { color: inherit; }
+/* the page is set in Helvetica; everything that previews the font uses it */
+.hero, .styles ul, .axis-out, .spec .big, .tester, .para, .stage .glyph, .cells, #gc {
+  font-family: "GCS", Helvetica, "Helvetica Neue", Arial, sans-serif;
+}
+button, select, input { font: inherit; color: inherit; }
+.cells button { font-family: inherit; }
+.mute { color: var(--mute); }
+.wrap { padding: 0 20px; max-width: 1440px; margin: 0 auto; }
+section { padding: 56px 0 24px; border-top: 1px solid var(--line); }
+section > h2 { font-size: 15px; font-weight: 500; margin: 0 0 28px; }
+
+/* top bar */
+header { position: sticky; top: 0; z-index: 20; background: var(--bg); transition: background .2s; }
+header .wrap { display: flex; align-items: center; gap: 22px; height: 52px; }
+header .name { font-weight: 500; text-decoration: none; }
+header .crumb { color: var(--mute); }
+header .spacer { flex: 1; }
+.pick { position: relative; display: inline-flex; }
+.pick select { appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 28px 4px 12px; cursor: pointer; }
+.pick select option { background: var(--bg); color: var(--fg); }
+.pick::after { content: "↕"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 11px; pointer-events: none; }
+.theme { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px 4px 8px; cursor: pointer; }
+.theme svg { width: 16px; height: 16px; }
+.theme:hover, .jump select:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* hero */
+.hero { padding: 40px 0 56px; }
+.hero h1 { font-size: clamp(52px, 11.5vw, 200px); line-height: .92; font-weight: 700; letter-spacing: -.03em; margin: 0; }
+.hero .signs { font-size: clamp(64px, 15vw, 260px); line-height: 1.05; font-weight: 400; letter-spacing: .02em; margin: 18px 0 0; white-space: nowrap; overflow: hidden; }
+.hero .signs span { display: inline-block; animation: w 6s ease-in-out infinite alternate; }
+@keyframes w { from { font-weight: 300; } to { font-weight: 900; } }
+@media (prefers-reduced-motion: reduce) { .hero .signs span { animation: none; } }
+
+/* information */
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.info p { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.3; margin: 0; max-width: 34ch; }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 12px 0; display: flex; gap: 10px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; font-size: 11px; transition: transform .15s; }
+details[open] summary::before { transform: rotate(90deg); }
+details .body { padding: 0 0 16px 21px; color: var(--mute); }
+details table { border-collapse: collapse; width: 100%; max-width: 420px; }
+details td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+details td + td { text-align: right; color: var(--fg); font-variant-numeric: tabular-nums; }
+.links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+.links a { text-decoration: none; }
+.links a:hover { color: var(--accent); }
+
+/* styles */
+.styles { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.styles ul { list-style: none; margin: 0; padding: 0; font-size: clamp(30px, 4vw, 52px); line-height: 1.15; }
+.styles li { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.styles li .mute { font-size: 15px; font-weight: 400; }
+.styles .note { color: var(--mute); max-width: 44ch; }
+.axis { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+.axis input { flex: 1; max-width: 360px; accent-color: var(--fg); }
+.axis-out { font-size: clamp(40px, 6vw, 84px); line-height: 1.1; margin-top: 12px; }
+
+/* specimens */
+.spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.spec figure { margin: 0; border-top: 1px solid var(--line); padding: 10px 0 26px; min-width: 0; }
+.spec figcaption { font-size: 13px; color: var(--mute); }
+.spec .big { font-size: clamp(56px, 9vw, 150px); line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+
+/* tester */
+.controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; color: var(--mute); }
+.controls label { display: inline-flex; gap: 10px; align-items: center; }
+.controls input[type=range] { width: 160px; accent-color: var(--fg); }
+.controls output { color: var(--fg); min-width: 4ch; font-variant-numeric: tabular-nums; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.seg button { background: transparent; border: 0; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-fg); }
+.tester .row { border-top: 1px solid var(--line); padding: 8px 0 14px; }
+.tester .row .lbl { font-size: 13px; color: var(--mute); display: block; }
+.tester [contenteditable] { outline: none; line-height: 1.12; overflow-wrap: anywhere; }
+.tester [contenteditable]:focus { caret-color: var(--accent); }
+.para { columns: 2 320px; column-gap: 40px; font-size: 17px; line-height: 1.55; margin-top: 30px; }
+
+
+/* glyphs */
+.gtools { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-bottom: 20px; color: var(--mute); }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.switch input { appearance: none; width: 34px; height: 20px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; margin: 0; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); transition: transform .15s; }
+.switch input:checked { background: var(--fg); }
+.switch input:checked::after { transform: translateX(14px); }
+.gl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; }
+.inspect { position: sticky; top: 72px; border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.inspect .meta { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+.inspect .meta span { border: 1px solid var(--line); border-radius: 3px; padding: 1px 7px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.stage { position: relative; height: 0; padding-bottom: 92%; overflow: hidden; }
+.stage .glyph { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: var(--gs); line-height: 1.362; white-space: nowrap; }
+.stage .glyph.outline { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.stage .m { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font-size: 11px; color: var(--mute); display: flex; justify-content: space-between; }
+.stage .m span { transform: translateY(-120%); background: var(--bg); padding: 0 4px; }
+.inspect h3 { font-size: 17px; font-weight: 500; margin: 6px 0 2px; }
+.inspect p { margin: 0; color: var(--mute); }
+.gset h4 { font-size: 13px; font-weight: 400; color: var(--mute); margin: 18px 0 8px; }
+.gset h4:first-child { margin-top: 0; }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+.cells button { aspect-ratio: 1; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; font-size: 22px; cursor: pointer; padding: 0; position: relative; }
+.cells button:hover { background: var(--soft); }
+.cells button[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-fg); }
+.cells button.new::after { content: ""; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.legend { font-size: 13px; color: var(--mute); margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+.legend i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+/* floating download button */
+.fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 50;
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px 13px 16px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); text-decoration: none; font-size: 15px; font-weight: 700;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
+.fab:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(0,0,0,.5); }
+.fab:active { transform: translateY(0) scale(.97); }
+.fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fab svg { width: 18px; height: 18px; flex: none; }
+.fab small { font-weight: 400; opacity: .7; font-size: 12px; }
+@media (max-width: 480px) { .fab small { display: none; } .fab { padding: 12px 16px 12px 14px; } }
+@media (prefers-reduced-motion: reduce) { .fab { transition: none; } .fab:hover { transform: none; } }
+
+/* downloads */
+.dls { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.dl { display: grid; grid-template-columns: 1fr auto 24px; gap: 16px; text-decoration: none; border-top: 1px solid var(--line); padding: 12px 0; font-size: 20px; align-items: baseline; }
+.dl:last-child { border-bottom: 1px solid var(--line); }
+.dl .mute { font-size: 13px; }
+.dl:hover { color: var(--accent); }
+pre { background: var(--soft); padding: 16px; border-radius: 4px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 96px; color: var(--mute); font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
+
+@media (max-width: 860px) {
+  .info, .styles, .dls, .gl { grid-template-columns: 1fr; }
+  .spec { grid-template-columns: 1fr; }
+  .inspect { position: static; }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 0 16px; }
+  header .wrap { gap: 12px; }
+  header .crumb { display: none; }
+  .theme .lbl { display: none; }
+  .theme { padding: 6px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="#top">Global Currency Sans</a>
+    <span class="crumb">Variable font | 4 weights</span>
+    <span class="spacer"></span>
+    <span class="pick">
+      <select id="jump" aria-label="Go to section">
+        <option value="">Sections</option>
+        <option value="information">Information</option>
+        <option value="styles">Styles</option>
+        <option value="specimens">Specimens</option>
+        <option value="tester">Type tester</option>
+        <option value="glyphs">Glyphs</option>
+        <option value="download">Download</option>
+      </select>
+    </span>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      <span class="lbl" id="themeLbl">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <h1>Global Currency Sans</h1>
+    <p class="signs" aria-label="Currency signs in a weight animation"><span>⃃$€£¥₹₽₿</span></p>
+  </div>
+
+  <section id="information">
+    <h2>Information</h2>
+    <div class="info">
+      <p>A sans serif for money. It draws every currency sign in Unicode 18.0, including the new UAE dirham, Saudi riyal, Omani rial and rufiyaa, plus the letters, scripts and ideographs that %%ISO%% currencies use to write their symbols.</p>
+      <div>
+        <details>
+          <summary>Technical details</summary>
+          <div class="body"><table>
+            <tr><td>Format</td><td>Variable TTF / WOFF2, static TTF / WOFF2</td></tr>
+            <tr><td>Weight axis</td><td>300–900</td></tr>
+            <tr><td>Static weights</td><td>Light, Regular, Bold, Black</td></tr>
+            <tr><td>Glyph count</td><td>%%GLYPHS%%</td></tr>
+            <tr><td>Characters</td><td>%%CHARS%%</td></tr>
+            <tr><td>Unicode currency signs</td><td>%%SC_IN%% of %%SC_TOTAL%%</td></tr>
+            <tr><td>Units per em</td><td>1000</td></tr>
+          </table></div>
+        </details>
+        <details>
+          <summary>Script support</summary>
+          <div class="body">Latin, Greek, Cyrillic, Arabic, Hebrew, Armenian, Georgian, Devanagari, Bengali, Gujarati, Tamil, Sinhala, Thai, Khmer, Ethiopic, Thaana, N'Ko, Wancho, Indic Siyaq numbers, Tamil supplement, plus Japanese, Korean and Chinese currency characters (元 円 圓 圆 원 銭 角 块).</div>
+        </details>
+        <details>
+          <summary>Web font file sizes</summary>
+          <div class="body"><table>%%SIZES%%</table></div>
+        </details>
+        <details>
+          <summary>Credits & licence</summary>
+          <div class="body"><table><tr><td>Design</td><td><a href="https://untopic.com">Miguel Medina - Untopic.com</a></td></tr><tr><td>Year</td><td>2026</td></tr><tr><td>Licence</td><td>SIL Open Font License 1.1</td></tr></table><p style="margin:10px 0 0">The signs U+20C1–U+20C4 were drawn for this font after the official central bank designs.</p></div>
+        </details>
+        <div class="links"><a href="#download">Download fonts ↓</a><a href="#glyphs">See all glyphs ↓</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="styles">
+    <h2>4 styles + variable</h2>
+    <div class="styles">
+      <ul>%%STYLES%%</ul>
+      <div>
+        <p class="note">The variable font covers every weight from 300 to 900. Drag to try any value in between.</p>
+        <div class="axis"><span class="mute">wght</span><input id="axis" type="range" min="300" max="900" value="550" aria-label="Weight"><output id="axisOut">550</output></div>
+        <div class="axis-out" id="axisDemo" style="font-weight:550">⃃ 4,980.50</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specimens">
+    <h2>Specimens</h2>
+    <div class="spec">
+      <figure><figcaption>Light</figcaption><div class="big" style="font-weight:300">€1,250</div></figure>
+      <figure><figcaption>Regular</figcaption><div class="big" style="font-weight:400">⃃ 899</div></figure>
+      <figure><figcaption>Bold</figcaption><div class="big" style="font-weight:700">¥36,000</div></figure>
+      <figure><figcaption>Black</figcaption><div class="big" style="font-weight:900">₹7,450</div></figure>
+      <figure><figcaption>Light</figcaption><div class="big" style="font-weight:300">⃁ 120.00</div></figure>
+      <figure><figcaption>Regular</figcaption><div class="big" style="font-weight:400">£48.99</div></figure>
+      <figure><figcaption>Bold</figcaption><div class="big" style="font-weight:700">₿0.042</div></figure>
+      <figure><figcaption>Black</figcaption><div class="big" style="font-weight:900">$2.5M</div></figure>
+    </div>
+  </section>
+
+  <section id="tester">
+    <h2>Type tester</h2>
+    <div class="controls">
+      <label>Size <input id="size" type="range" min="16" max="160" value="64"><output id="sizeOut">64 px</output></label>
+      <span class="seg" role="group" aria-label="Alignment">
+        <button type="button" data-al="left" aria-pressed="true">Left</button><button type="button" data-al="center" aria-pressed="false">Centre</button><button type="button" data-al="right" aria-pressed="false">Right</button>
+      </span>
+      <span>Click any line to type</span>
+    </div>
+    <div class="tester" id="tester-box">
+      <div class="row"><span class="lbl">Light 300</span><div contenteditable="true" spellcheck="false" style="font-weight:300">Prices from ⃃ 1,250 or € 299 a month</div></div>
+      <div class="row"><span class="lbl">Regular 400</span><div contenteditable="true" spellcheck="false" style="font-weight:400">Total due: ₹ 24,580.75 (incl. ₹ 3,750 tax)</div></div>
+      <div class="row"><span class="lbl">Bold 700</span><div contenteditable="true" spellcheck="false" style="font-weight:700">Exchange $ £ € ¥ ₩ ₪ ₺ ₴ ₸ ₼ ₾</div></div>
+      <div class="row"><span class="lbl">Black 900</span><div contenteditable="true" spellcheck="false" style="font-weight:900">SALE ⃁ 49&emsp;⃄ 12&emsp;⃂ 340</div></div>
+    </div>
+    <div class="para" contenteditable="true" spellcheck="false">Invoices, price lists and dashboards rarely stay in one currency. A booking in Dubai is quoted in dirhams (⃃ 1,840), paid by card in euros (€ 432.10) and reported in dollars ($ 501.27). A grocery receipt in Riyadh now shows the new riyal sign (⃁ 86.50); a bill in Muscat, the Omani rial (⃄ 3.200); a guesthouse in Malé, the rufiyaa (⃂ 1,540). Local abbreviations sit alongside them: د.إ for the dirham, лв for the old lev, रु in Nepal, රු in Sri Lanka, ብር in Ethiopia, 円 in Japan and 원 in Korea. Every one of these is set in the same sans, with the same figures, at every weight from Light to Black.</div>
+  </section>
+
+  <section id="glyphs">
+    <h2>Glyphs</h2>
+    <div class="gtools">
+      <label>Weight <span class="pick"><select id="gw" aria-label="Glyph weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="700">Bold</option><option value="900">Black</option></select></span></label>
+      <label class="switch"><input type="checkbox" id="outline"> Show outlines</label>
+    </div>
+    <div class="gl">
+      <div class="inspect" aria-live="polite">
+        <div class="meta"><span id="gu">U+20C3</span><span id="gc">⃃</span></div>
+        <div class="stage" id="stage">
+          <div class="m" data-v="1069"><span>Ascender</span><span>1069</span></div>
+          <div class="m" data-v="%%CAP%%"><span>Cap height</span><span>%%CAP%%</span></div>
+          <div class="m" data-v="%%XH%%"><span>x-height</span><span>%%XH%%</span></div>
+          <div class="m" data-v="0"><span>Baseline</span><span>0</span></div>
+          <div class="m" data-v="-293"><span>Descender</span><span>−293</span></div>
+          <div class="glyph" id="gbig">⃃</div>
+        </div>
+        <h3 id="gn">UAE Dirham Sign</h3>
+        <p id="guse">AED (Unicode 18.0)</p>
+      </div>
+      <div class="gset" id="gset"></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <div class="dls">
+      <div>%%DOWNLOADS%%<a class="dl" href="download/OFL.txt" download><span>Licence</span><span class="mute">SIL OFL 1.1</span><span aria-hidden="true">↓</span></a></div>
+      <div>
+        <p class="mute" style="margin-top:0">Use on the web</p>
+<pre>@font-face {
+  font-family: "Global Currency Sans";
+  src: url("GlobalCurrencySans-VF.woff2")
+       format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+.price {
+  font-family: "Global Currency Sans";
+  font-weight: 700;
+}
+
+/* UAE dirham: &amp;#x20C3; → ⃃ */</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Global Currency Sans © 2026 <a href="https://untopic.com">Miguel Medina - Untopic.com</a></span>
+    <span>SIL Open Font License 1.1</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</main>
+
+<a class="fab" href="download/GlobalCurrencySans.zip" download aria-label="Download all fonts (zip, %%ZIP%%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download fonts <small>%%ZIP%%</small></a>
+<script>
+const DATA = %%DATA%%;
+const root = document.documentElement;
+
+/* theme: follows the system until the visitor picks one */
+const themeBtn = document.getElementById("theme"), themeLbl = document.getElementById("themeLbl");
+const mq = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+function paintThemeBtn() {
+  const next = isDark() ? "Light" : "Dark";
+  themeLbl.textContent = next;
+  themeBtn.setAttribute("aria-label", `Switch to ${next.toLowerCase()} mode`);
+}
+themeBtn.addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("gcs-theme", root.dataset.theme); } catch (e) {}
+  paintThemeBtn();
+});
+mq.addEventListener("change", paintThemeBtn);
+paintThemeBtn();
+
+/* section jump */
+const jump = document.getElementById("jump");
+const spySections = [...jump.options].filter(o => o.value).map(o => document.getElementById(o.value));
+jump.addEventListener("change", e => {
+  if (e.target.value) document.getElementById(e.target.value).scrollIntoView();
+});
+/* the select shows the section being read: the last one whose top has
+   passed a line just under the sticky header ("Sections" above the first) */
+function spy() {
+  const line = document.querySelector("header").offsetHeight + innerHeight * 0.25;
+  let cur = "";
+  for (const sec of spySections) if (sec.getBoundingClientRect().top <= line) cur = sec.id;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = spySections.at(-1).id;
+  if (jump.value !== cur) jump.value = cur;
+}
+let spyQueued = false;
+addEventListener("scroll", () => {
+  if (!spyQueued) { spyQueued = true; requestAnimationFrame(() => { spyQueued = false; spy(); }); }
+}, { passive: true });
+addEventListener("resize", spy);
+spy();
+
+/* weight axis */
+const axis = document.getElementById("axis");
+axis.addEventListener("input", () => {
+  document.getElementById("axisOut").textContent = axis.value;
+  document.getElementById("axisDemo").style.fontWeight = axis.value;
+});
+
+/* tester */
+const tester = document.getElementById("tester-box"), size = document.getElementById("size");
+function setSize() { tester.style.fontSize = size.value + "px"; document.getElementById("sizeOut").textContent = size.value + " px"; }
+size.addEventListener("input", setSize); setSize();
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  tester.style.textAlign = b.dataset.al;
+}));
+
+/* glyphs */
+const gset = document.getElementById("gset"), gbig = document.getElementById("gbig"), stage = document.getElementById("stage");
+let current = null;
+function select(g, btn) {
+  if (current) current.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-pressed", "true"); current = btn;
+  gbig.textContent = g.c;
+  document.getElementById("gc").textContent = g.c;
+  document.getElementById("gu").textContent = g.u;
+  document.getElementById("gn").textContent = g.n;
+  document.getElementById("guse").textContent = g.use || " ";
+}
+let first = null;
+DATA.groups.forEach(([title, items]) => {
+  const h = document.createElement("h4"); h.textContent = title; gset.append(h);
+  const box = document.createElement("div"); box.className = "cells";
+  items.forEach(g => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = g.c; b.title = `${g.u} ${g.n}`;
+    b.setAttribute("aria-label", `${g.n}, ${g.u}`); b.setAttribute("aria-pressed", "false");
+    if (g.new) b.classList.add("new");
+    b.addEventListener("click", () => select(g, b));
+    box.append(b);
+    if (g.u === "U+20C3") first = [g, b];
+  });
+  gset.append(box);
+});
+const lg = document.createElement("div"); lg.className = "legend"; lg.innerHTML = "<i></i> Drawn for this font: U+20C1–U+20C4"; gset.append(lg);
+if (first) select(...first);
+
+// place metric lines: glyph box is 1.362em tall (ascender 1069 + descender 293)
+function layoutStage() {
+  const h = stage.clientHeight, fs = h * 0.56;
+  stage.style.setProperty("--gs", fs + "px");
+  const boxTop = h / 2 - fs * 1.362 / 2, base = boxTop + fs * 1.069;
+  stage.querySelectorAll(".m").forEach(m => { m.style.top = (base - (+m.dataset.v) * fs / 1000) + "px"; });
+}
+new ResizeObserver(layoutStage).observe(stage);
+document.getElementById("gw").addEventListener("change", e => {
+  gbig.style.fontWeight = e.target.value;
+  gset.style.fontWeight = e.target.value;
+});
+document.getElementById("outline").addEventListener("change", e => gbig.classList.toggle("outline", e.target.checked));
+</script>
+</body>
+</html>
+"""
+
+if __name__ == "__main__":
+    main()

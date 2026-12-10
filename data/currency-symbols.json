@@ -1,0 +1,2658 @@
+{
+ "unicode_currency_symbols": [
+  {
+   "symbol": "$",
+   "codepoints": "U+0024",
+   "unicode_name": "DOLLAR SIGN",
+   "label": "Dollar / peso",
+   "use": "USD, CAD, AUD, NZD, HKD, SGD, MXN, ARS, CLP, COP, ... (30+ currencies)",
+   "in_font": true
+  },
+  {
+   "symbol": "¢",
+   "codepoints": "U+00A2",
+   "unicode_name": "CENT SIGN",
+   "label": "Cent",
+   "use": "1/100 of dollar and other units",
+   "in_font": true
+  },
+  {
+   "symbol": "£",
+   "codepoints": "U+00A3",
+   "unicode_name": "POUND SIGN",
+   "label": "Pound",
+   "use": "GBP, EGP, FKP, GIP, SHP, SSP, SYP, LBP",
+   "in_font": true
+  },
+  {
+   "symbol": "¤",
+   "codepoints": "U+00A4",
+   "unicode_name": "CURRENCY SIGN",
+   "label": "Generic currency sign",
+   "use": "placeholder when no specific sign is available",
+   "in_font": true
+  },
+  {
+   "symbol": "¥",
+   "codepoints": "U+00A5",
+   "unicode_name": "YEN SIGN",
+   "label": "Yen / yuan",
+   "use": "JPY, CNY",
+   "in_font": true
+  },
+  {
+   "symbol": "֏",
+   "codepoints": "U+058F",
+   "unicode_name": "ARMENIAN DRAM SIGN",
+   "label": "Armenian dram",
+   "use": "AMD",
+   "in_font": true
+  },
+  {
+   "symbol": "؋",
+   "codepoints": "U+060B",
+   "unicode_name": "AFGHANI SIGN",
+   "label": "Afghani",
+   "use": "AFN",
+   "in_font": true
+  },
+  {
+   "symbol": "߾",
+   "codepoints": "U+07FE",
+   "unicode_name": "NKO DOROME SIGN",
+   "label": "N'Ko dorome",
+   "use": "West African dorome (5 CFA francs), N'Ko script",
+   "in_font": true
+  },
+  {
+   "symbol": "߿",
+   "codepoints": "U+07FF",
+   "unicode_name": "NKO TAMAN SIGN",
+   "label": "N'Ko taman",
+   "use": "West African taman, N'Ko script",
+   "in_font": true
+  },
+  {
+   "symbol": "৲",
+   "codepoints": "U+09F2",
+   "unicode_name": "BENGALI RUPEE MARK",
+   "label": "Bengali rupee mark",
+   "use": "historic Bengali rupee",
+   "in_font": true
+  },
+  {
+   "symbol": "৳",
+   "codepoints": "U+09F3",
+   "unicode_name": "BENGALI RUPEE SIGN",
+   "label": "Bengali rupee / taka",
+   "use": "BDT",
+   "in_font": true
+  },
+  {
+   "symbol": "৻",
+   "codepoints": "U+09FB",
+   "unicode_name": "BENGALI GANDA MARK",
+   "label": "Bengali ganda mark",
+   "use": "historic Bengali currency unit",
+   "in_font": true
+  },
+  {
+   "symbol": "૱",
+   "codepoints": "U+0AF1",
+   "unicode_name": "GUJARATI RUPEE SIGN",
+   "label": "Gujarati rupee",
+   "use": "historic Gujarati rupee",
+   "in_font": true
+  },
+  {
+   "symbol": "௹",
+   "codepoints": "U+0BF9",
+   "unicode_name": "TAMIL RUPEE SIGN",
+   "label": "Tamil rupee",
+   "use": "Tamil rupee",
+   "in_font": true
+  },
+  {
+   "symbol": "฿",
+   "codepoints": "U+0E3F",
+   "unicode_name": "THAI CURRENCY SYMBOL BAHT",
+   "label": "Thai baht",
+   "use": "THB",
+   "in_font": true
+  },
+  {
+   "symbol": "៛",
+   "codepoints": "U+17DB",
+   "unicode_name": "KHMER CURRENCY SYMBOL RIEL",
+   "label": "Khmer riel",
+   "use": "KHR",
+   "in_font": true
+  },
+  {
+   "symbol": "₠",
+   "codepoints": "U+20A0",
+   "unicode_name": "EURO-CURRENCY SIGN",
+   "label": "Euro-currency (ECU)",
+   "use": "historic European Currency Unit",
+   "in_font": false
+  },
+  {
+   "symbol": "₡",
+   "codepoints": "U+20A1",
+   "unicode_name": "COLON SIGN",
+   "label": "Colón",
+   "use": "CRC, historic SVC",
+   "in_font": true
+  },
+  {
+   "symbol": "₢",
+   "codepoints": "U+20A2",
+   "unicode_name": "CRUZEIRO SIGN",
+   "label": "Cruzeiro",
+   "use": "historic Brazilian cruzeiro",
+   "in_font": true
+  },
+  {
+   "symbol": "₣",
+   "codepoints": "U+20A3",
+   "unicode_name": "FRENCH FRANC SIGN",
+   "label": "French franc",
+   "use": "historic FRF",
+   "in_font": true
+  },
+  {
+   "symbol": "₤",
+   "codepoints": "U+20A4",
+   "unicode_name": "LIRA SIGN",
+   "label": "Lira",
+   "use": "historic Italian lira; sometimes used for GBP",
+   "in_font": true
+  },
+  {
+   "symbol": "₥",
+   "codepoints": "U+20A5",
+   "unicode_name": "MILL SIGN",
+   "label": "Mill",
+   "use": "1/1000 of a dollar",
+   "in_font": true
+  },
+  {
+   "symbol": "₦",
+   "codepoints": "U+20A6",
+   "unicode_name": "NAIRA SIGN",
+   "label": "Naira",
+   "use": "NGN",
+   "in_font": true
+  },
+  {
+   "symbol": "₧",
+   "codepoints": "U+20A7",
+   "unicode_name": "PESETA SIGN",
+   "label": "Peseta",
+   "use": "historic ESP",
+   "in_font": true
+  },
+  {
+   "symbol": "₨",
+   "codepoints": "U+20A8",
+   "unicode_name": "RUPEE SIGN",
+   "label": "Rupee",
+   "use": "PKR, LKR, MUR, NPR, SCR",
+   "in_font": true
+  },
+  {
+   "symbol": "₩",
+   "codepoints": "U+20A9",
+   "unicode_name": "WON SIGN",
+   "label": "Won",
+   "use": "KRW, KPW",
+   "in_font": true
+  },
+  {
+   "symbol": "₪",
+   "codepoints": "U+20AA",
+   "unicode_name": "NEW SHEQEL SIGN",
+   "label": "New shekel",
+   "use": "ILS",
+   "in_font": true
+  },
+  {
+   "symbol": "₫",
+   "codepoints": "U+20AB",
+   "unicode_name": "DONG SIGN",
+   "label": "Dong",
+   "use": "VND",
+   "in_font": true
+  },
+  {
+   "symbol": "€",
+   "codepoints": "U+20AC",
+   "unicode_name": "EURO SIGN",
+   "label": "Euro",
+   "use": "EUR",
+   "in_font": true
+  },
+  {
+   "symbol": "₭",
+   "codepoints": "U+20AD",
+   "unicode_name": "KIP SIGN",
+   "label": "Kip",
+   "use": "LAK",
+   "in_font": true
+  },
+  {
+   "symbol": "₮",
+   "codepoints": "U+20AE",
+   "unicode_name": "TUGRIK SIGN",
+   "label": "Tugrik",
+   "use": "MNT",
+   "in_font": true
+  },
+  {
+   "symbol": "₯",
+   "codepoints": "U+20AF",
+   "unicode_name": "DRACHMA SIGN",
+   "label": "Drachma",
+   "use": "historic GRD",
+   "in_font": true
+  },
+  {
+   "symbol": "₰",
+   "codepoints": "U+20B0",
+   "unicode_name": "GERMAN PENNY SIGN",
+   "label": "German penny (pfennig)",
+   "use": "historic",
+   "in_font": true
+  },
+  {
+   "symbol": "₱",
+   "codepoints": "U+20B1",
+   "unicode_name": "PESO SIGN",
+   "label": "Peso",
+   "use": "PHP, historic CUP",
+   "in_font": true
+  },
+  {
+   "symbol": "₲",
+   "codepoints": "U+20B2",
+   "unicode_name": "GUARANI SIGN",
+   "label": "Guarani",
+   "use": "PYG",
+   "in_font": true
+  },
+  {
+   "symbol": "₳",
+   "codepoints": "U+20B3",
+   "unicode_name": "AUSTRAL SIGN",
+   "label": "Austral",
+   "use": "historic ARA; also used for Cardano (ADA)",
+   "in_font": true
+  },
+  {
+   "symbol": "₴",
+   "codepoints": "U+20B4",
+   "unicode_name": "HRYVNIA SIGN",
+   "label": "Hryvnia",
+   "use": "UAH",
+   "in_font": true
+  },
+  {
+   "symbol": "₵",
+   "codepoints": "U+20B5",
+   "unicode_name": "CEDI SIGN",
+   "label": "Cedi",
+   "use": "GHS",
+   "in_font": true
+  },
+  {
+   "symbol": "₶",
+   "codepoints": "U+20B6",
+   "unicode_name": "LIVRE TOURNOIS SIGN",
+   "label": "Livre tournois",
+   "use": "historic French livre",
+   "in_font": true
+  },
+  {
+   "symbol": "₷",
+   "codepoints": "U+20B7",
+   "unicode_name": "SPESMILO SIGN",
+   "label": "Spesmilo",
+   "use": "historic Esperanto currency",
+   "in_font": true
+  },
+  {
+   "symbol": "₸",
+   "codepoints": "U+20B8",
+   "unicode_name": "TENGE SIGN",
+   "label": "Tenge",
+   "use": "KZT",
+   "in_font": true
+  },
+  {
+   "symbol": "₹",
+   "codepoints": "U+20B9",
+   "unicode_name": "INDIAN RUPEE SIGN",
+   "label": "Indian rupee",
+   "use": "INR",
+   "in_font": true
+  },
+  {
+   "symbol": "₺",
+   "codepoints": "U+20BA",
+   "unicode_name": "TURKISH LIRA SIGN",
+   "label": "Turkish lira",
+   "use": "TRY",
+   "in_font": true
+  },
+  {
+   "symbol": "₻",
+   "codepoints": "U+20BB",
+   "unicode_name": "NORDIC MARK SIGN",
+   "label": "Nordic mark",
+   "use": "historic Danish/Norwegian mark",
+   "in_font": true
+  },
+  {
+   "symbol": "₼",
+   "codepoints": "U+20BC",
+   "unicode_name": "MANAT SIGN",
+   "label": "Manat",
+   "use": "AZN",
+   "in_font": true
+  },
+  {
+   "symbol": "₽",
+   "codepoints": "U+20BD",
+   "unicode_name": "RUBLE SIGN",
+   "label": "Ruble",
+   "use": "RUB",
+   "in_font": true
+  },
+  {
+   "symbol": "₾",
+   "codepoints": "U+20BE",
+   "unicode_name": "LARI SIGN",
+   "label": "Lari",
+   "use": "GEL",
+   "in_font": true
+  },
+  {
+   "symbol": "₿",
+   "codepoints": "U+20BF",
+   "unicode_name": "BITCOIN SIGN",
+   "label": "Bitcoin",
+   "use": "BTC",
+   "in_font": true
+  },
+  {
+   "symbol": "⃀",
+   "codepoints": "U+20C0",
+   "unicode_name": "SOM SIGN",
+   "label": "Som",
+   "use": "KGS",
+   "in_font": true
+  },
+  {
+   "symbol": "⃁",
+   "codepoints": "U+20C1",
+   "unicode_name": "SAUDI RIYAL SIGN",
+   "label": "Saudi riyal",
+   "use": "SAR (Unicode 17.0)",
+   "in_font": true
+  },
+  {
+   "symbol": "⃂",
+   "codepoints": "U+20C2",
+   "unicode_name": "RUFIYAA SIGN",
+   "label": "Rufiyaa",
+   "use": "MVR (Unicode 18.0)",
+   "in_font": true
+  },
+  {
+   "symbol": "⃃",
+   "codepoints": "U+20C3",
+   "unicode_name": "UAE DIRHAM SIGN",
+   "label": "UAE dirham",
+   "use": "AED (Unicode 18.0)",
+   "in_font": true
+  },
+  {
+   "symbol": "⃄",
+   "codepoints": "U+20C4",
+   "unicode_name": "OMANI RIAL SIGN",
+   "label": "Omani rial",
+   "use": "OMR (Unicode 18.0)",
+   "in_font": true
+  },
+  {
+   "symbol": "꠸",
+   "codepoints": "U+A838",
+   "unicode_name": "NORTH INDIC RUPEE MARK",
+   "label": "North Indic rupee mark",
+   "use": "historic North Indic accounting",
+   "in_font": true
+  },
+  {
+   "symbol": "﷼",
+   "codepoints": "U+FDFC",
+   "unicode_name": "RIAL SIGN",
+   "label": "Rial",
+   "use": "IRR, YER, historic OMR/SAR usage",
+   "in_font": true
+  },
+  {
+   "symbol": "﹩",
+   "codepoints": "U+FE69",
+   "unicode_name": "SMALL DOLLAR SIGN",
+   "label": "Small dollar",
+   "use": "compatibility form",
+   "in_font": true
+  },
+  {
+   "symbol": "＄",
+   "codepoints": "U+FF04",
+   "unicode_name": "FULLWIDTH DOLLAR SIGN",
+   "label": "Full-width dollar",
+   "use": "East Asian full-width form",
+   "in_font": true
+  },
+  {
+   "symbol": "￠",
+   "codepoints": "U+FFE0",
+   "unicode_name": "FULLWIDTH CENT SIGN",
+   "label": "Full-width cent",
+   "use": "East Asian full-width form",
+   "in_font": true
+  },
+  {
+   "symbol": "￡",
+   "codepoints": "U+FFE1",
+   "unicode_name": "FULLWIDTH POUND SIGN",
+   "label": "Full-width pound",
+   "use": "East Asian full-width form",
+   "in_font": true
+  },
+  {
+   "symbol": "￥",
+   "codepoints": "U+FFE5",
+   "unicode_name": "FULLWIDTH YEN SIGN",
+   "label": "Full-width yen",
+   "use": "East Asian full-width form",
+   "in_font": true
+  },
+  {
+   "symbol": "￦",
+   "codepoints": "U+FFE6",
+   "unicode_name": "FULLWIDTH WON SIGN",
+   "label": "Full-width won",
+   "use": "East Asian full-width form",
+   "in_font": true
+  },
+  {
+   "symbol": "𑿝",
+   "codepoints": "U+11FDD",
+   "unicode_name": "TAMIL SIGN KAACU",
+   "label": "Tamil kaacu",
+   "use": "historic Tamil coin",
+   "in_font": true
+  },
+  {
+   "symbol": "𑿞",
+   "codepoints": "U+11FDE",
+   "unicode_name": "TAMIL SIGN PANAM",
+   "label": "Tamil panam",
+   "use": "historic Tamil coin",
+   "in_font": true
+  },
+  {
+   "symbol": "𑿟",
+   "codepoints": "U+11FDF",
+   "unicode_name": "TAMIL SIGN PON",
+   "label": "Tamil pon",
+   "use": "historic Tamil gold coin",
+   "in_font": true
+  },
+  {
+   "symbol": "𑿠",
+   "codepoints": "U+11FE0",
+   "unicode_name": "TAMIL SIGN VARAAKAN",
+   "label": "Tamil varaakan",
+   "use": "historic Tamil pagoda coin",
+   "in_font": true
+  },
+  {
+   "symbol": "𞋿",
+   "codepoints": "U+1E2FF",
+   "unicode_name": "WANCHO NGUN SIGN",
+   "label": "Wancho ngun",
+   "use": "Wancho currency sign",
+   "in_font": true
+  },
+  {
+   "symbol": "𞲰",
+   "codepoints": "U+1ECB0",
+   "unicode_name": "INDIC SIYAQ RUPEE MARK",
+   "label": "Indic Siyaq rupee mark",
+   "use": "historic Indic Siyaq accounting",
+   "in_font": true
+  }
+ ],
+ "other_currency_signs": [
+  {
+   "symbol": "ƒ",
+   "codepoints": "U+0192",
+   "unicode_name": "LATIN SMALL LETTER F WITH HOOK",
+   "label": "Florin / guilder",
+   "use": "AWG, historic ANG and NLG",
+   "in_font": true
+  },
+  {
+   "symbol": "ℳ",
+   "codepoints": "U+2133",
+   "unicode_name": "SCRIPT CAPITAL M",
+   "label": "Mark (Reichsmark)",
+   "use": "historic German mark",
+   "in_font": true
+  },
+  {
+   "symbol": "Ξ",
+   "codepoints": "U+039E",
+   "unicode_name": "GREEK CAPITAL LETTER XI",
+   "label": "Ether (Greek Xi)",
+   "use": "ETH",
+   "in_font": true
+  },
+  {
+   "symbol": "Ł",
+   "codepoints": "U+0141",
+   "unicode_name": "LATIN CAPITAL LETTER L WITH STROKE",
+   "label": "Litecoin",
+   "use": "LTC",
+   "in_font": true
+  },
+  {
+   "symbol": "ɱ",
+   "codepoints": "U+0271",
+   "unicode_name": "LATIN SMALL LETTER M WITH HOOK",
+   "label": "Monero",
+   "use": "XMR",
+   "in_font": true
+  },
+  {
+   "symbol": "Ð",
+   "codepoints": "U+00D0",
+   "unicode_name": "LATIN CAPITAL LETTER ETH",
+   "label": "Dogecoin",
+   "use": "DOGE",
+   "in_font": true
+  },
+  {
+   "symbol": "Đ",
+   "codepoints": "U+0110",
+   "unicode_name": "LATIN CAPITAL LETTER D WITH STROKE",
+   "label": "Dong (letter form)",
+   "use": "VND, alternate to ₫",
+   "in_font": true
+  },
+  {
+   "symbol": "元",
+   "codepoints": "U+5143",
+   "unicode_name": "CJK UNIFIED IDEOGRAPH-5143",
+   "label": "Yuan (CJK ideograph)",
+   "use": "CNY, HKD, TWD, MOP",
+   "in_font": true
+  },
+  {
+   "symbol": "圆",
+   "codepoints": "U+5706",
+   "unicode_name": "CJK UNIFIED IDEOGRAPH-5706",
+   "label": "Yuan, simplified (CJK ideograph)",
+   "use": "CNY",
+   "in_font": true
+  },
+  {
+   "symbol": "圓",
+   "codepoints": "U+5713",
+   "unicode_name": "CJK UNIFIED IDEOGRAPH-5713",
+   "label": "Yuan, traditional (CJK ideograph)",
+   "use": "TWD, HKD, MOP",
+   "in_font": true
+  },
+  {
+   "symbol": "円",
+   "codepoints": "U+5186",
+   "unicode_name": "CJK UNIFIED IDEOGRAPH-5186",
+   "label": "Yen (CJK ideograph)",
+   "use": "JPY",
+   "in_font": true
+  },
+  {
+   "symbol": "銭",
+   "codepoints": "U+92AD",
+   "unicode_name": "CJK UNIFIED IDEOGRAPH-92AD",
+   "label": "Sen (CJK ideograph)",
+   "use": "1/100 yen",
+   "in_font": true
+  },
+  {
+   "symbol": "角",
+   "codepoints": "U+89D2",
+   "unicode_name": "CJK UNIFIED IDEOGRAPH-89D2",
+   "label": "Jiao (CJK ideograph)",
+   "use": "1/10 yuan",
+   "in_font": true
+  },
+  {
+   "symbol": "块",
+   "codepoints": "U+5757",
+   "unicode_name": "CJK UNIFIED IDEOGRAPH-5757",
+   "label": "Kuai (CJK ideograph)",
+   "use": "colloquial yuan",
+   "in_font": true
+  },
+  {
+   "symbol": "원",
+   "codepoints": "U+C6D0",
+   "unicode_name": "HANGUL SYLLABLE WEON",
+   "label": "Won (Hangul)",
+   "use": "KRW, KPW",
+   "in_font": true
+  },
+  {
+   "symbol": "전",
+   "codepoints": "U+C804",
+   "unicode_name": "HANGUL SYLLABLE JEON",
+   "label": "Jeon (Hangul)",
+   "use": "1/100 won",
+   "in_font": true
+  },
+  {
+   "symbol": "࢐",
+   "codepoints": "U+0890",
+   "unicode_name": "ARABIC POUND MARK ABOVE",
+   "label": "Arabic pound mark above",
+   "use": "Egyptian / Sudanese pound, Arabic script",
+   "in_font": true
+  },
+  {
+   "symbol": "࢑",
+   "codepoints": "U+0891",
+   "unicode_name": "ARABIC PIASTRE MARK ABOVE",
+   "label": "Arabic piastre mark above",
+   "use": "Egyptian piastre, Arabic script",
+   "in_font": true
+  },
+  {
+   "symbol": "৴",
+   "codepoints": "U+09F4",
+   "unicode_name": "BENGALI CURRENCY NUMERATOR ONE",
+   "label": "Bengali currency numerator one",
+   "use": "historic Bengali fractions",
+   "in_font": true
+  },
+  {
+   "symbol": "৵",
+   "codepoints": "U+09F5",
+   "unicode_name": "BENGALI CURRENCY NUMERATOR TWO",
+   "label": "Bengali currency numerator two",
+   "use": "historic Bengali fractions",
+   "in_font": true
+  },
+  {
+   "symbol": "৶",
+   "codepoints": "U+09F6",
+   "unicode_name": "BENGALI CURRENCY NUMERATOR THREE",
+   "label": "Bengali currency numerator three",
+   "use": "historic Bengali fractions",
+   "in_font": true
+  },
+  {
+   "symbol": "৷",
+   "codepoints": "U+09F7",
+   "unicode_name": "BENGALI CURRENCY NUMERATOR FOUR",
+   "label": "Bengali currency numerator four",
+   "use": "historic Bengali fractions",
+   "in_font": true
+  },
+  {
+   "symbol": "৸",
+   "codepoints": "U+09F8",
+   "unicode_name": "BENGALI CURRENCY NUMERATOR ONE LESS THAN THE DENOMINATOR",
+   "label": "Bengali currency numerator one less than the denominator",
+   "use": "historic Bengali fractions",
+   "in_font": true
+  },
+  {
+   "symbol": "৹",
+   "codepoints": "U+09F9",
+   "unicode_name": "BENGALI CURRENCY DENOMINATOR SIXTEEN",
+   "label": "Bengali currency denominator sixteen",
+   "use": "historic Bengali fractions",
+   "in_font": true
+  },
+  {
+   "symbol": "🄏",
+   "codepoints": "U+1F10F",
+   "unicode_name": "CIRCLED DOLLAR SIGN WITH OVERLAID BACKSLASH",
+   "label": "Circled dollar sign with overlaid backslash",
+   "use": "'no charge' / free",
+   "in_font": true
+  }
+ ],
+ "iso_4217": [
+  {
+   "code": "AED",
+   "currency": "UAE dirham",
+   "symbols": [
+    "⃃",
+    "د.إ",
+    "Dh",
+    "Dhs",
+    "AED"
+   ],
+   "where": "United Arab Emirates",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "AFN",
+   "currency": "Afghan afghani",
+   "symbols": [
+    "؋",
+    "Af",
+    "Afs"
+   ],
+   "where": "Afghanistan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ALL",
+   "currency": "Albanian lek",
+   "symbols": [
+    "L",
+    "Lek"
+   ],
+   "where": "Albania",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "AMD",
+   "currency": "Armenian dram",
+   "symbols": [
+    "֏",
+    "դր.",
+    "դր"
+   ],
+   "where": "Armenia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "AOA",
+   "currency": "Angolan kwanza",
+   "symbols": [
+    "Kz"
+   ],
+   "where": "Angola",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ARS",
+   "currency": "Argentine peso",
+   "symbols": [
+    "$",
+    "AR$"
+   ],
+   "where": "Argentina",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "AUD",
+   "currency": "Australian dollar",
+   "symbols": [
+    "$",
+    "A$",
+    "AU$"
+   ],
+   "where": "Australia, Kiribati, Nauru, Tuvalu",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "AWG",
+   "currency": "Aruban florin",
+   "symbols": [
+    "ƒ",
+    "Afl."
+   ],
+   "where": "Aruba",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "AZN",
+   "currency": "Azerbaijani manat",
+   "symbols": [
+    "₼"
+   ],
+   "where": "Azerbaijan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BAM",
+   "currency": "Convertible mark",
+   "symbols": [
+    "KM",
+    "КМ"
+   ],
+   "where": "Bosnia and Herzegovina",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BBD",
+   "currency": "Barbados dollar",
+   "symbols": [
+    "$",
+    "Bds$"
+   ],
+   "where": "Barbados",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BDT",
+   "currency": "Bangladeshi taka",
+   "symbols": [
+    "৳",
+    "Tk"
+   ],
+   "where": "Bangladesh",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BHD",
+   "currency": "Bahraini dinar",
+   "symbols": [
+    ".د.ب",
+    "BD"
+   ],
+   "where": "Bahrain",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BIF",
+   "currency": "Burundian franc",
+   "symbols": [
+    "FBu"
+   ],
+   "where": "Burundi",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BMD",
+   "currency": "Bermudian dollar",
+   "symbols": [
+    "$",
+    "BD$"
+   ],
+   "where": "Bermuda",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BND",
+   "currency": "Brunei dollar",
+   "symbols": [
+    "$",
+    "B$"
+   ],
+   "where": "Brunei",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BOB",
+   "currency": "Boliviano",
+   "symbols": [
+    "Bs",
+    "Bs."
+   ],
+   "where": "Bolivia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BRL",
+   "currency": "Brazilian real",
+   "symbols": [
+    "R$"
+   ],
+   "where": "Brazil",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BSD",
+   "currency": "Bahamian dollar",
+   "symbols": [
+    "$",
+    "B$"
+   ],
+   "where": "Bahamas",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BTN",
+   "currency": "Bhutanese ngultrum",
+   "symbols": [
+    "Nu.",
+    "Nu"
+   ],
+   "where": "Bhutan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BWP",
+   "currency": "Botswana pula",
+   "symbols": [
+    "P"
+   ],
+   "where": "Botswana",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BYN",
+   "currency": "Belarusian ruble",
+   "symbols": [
+    "Br",
+    "руб."
+   ],
+   "where": "Belarus",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "BZD",
+   "currency": "Belize dollar",
+   "symbols": [
+    "$",
+    "BZ$"
+   ],
+   "where": "Belize",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CAD",
+   "currency": "Canadian dollar",
+   "symbols": [
+    "$",
+    "CA$",
+    "C$"
+   ],
+   "where": "Canada",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CDF",
+   "currency": "Congolese franc",
+   "symbols": [
+    "FC"
+   ],
+   "where": "DR Congo",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CHF",
+   "currency": "Swiss franc",
+   "symbols": [
+    "Fr.",
+    "CHF",
+    "SFr."
+   ],
+   "where": "Switzerland, Liechtenstein",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CLP",
+   "currency": "Chilean peso",
+   "symbols": [
+    "$",
+    "CLP$"
+   ],
+   "where": "Chile",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CNY",
+   "currency": "Renminbi (yuan)",
+   "symbols": [
+    "¥",
+    "元",
+    "圆",
+    "CN¥",
+    "RMB"
+   ],
+   "where": "China",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "COP",
+   "currency": "Colombian peso",
+   "symbols": [
+    "$",
+    "COL$"
+   ],
+   "where": "Colombia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CRC",
+   "currency": "Costa Rican colón",
+   "symbols": [
+    "₡"
+   ],
+   "where": "Costa Rica",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CUP",
+   "currency": "Cuban peso",
+   "symbols": [
+    "$",
+    "₱",
+    "$MN"
+   ],
+   "where": "Cuba",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CVE",
+   "currency": "Cape Verdean escudo",
+   "symbols": [
+    "$",
+    "Esc",
+    "CVE"
+   ],
+   "where": "Cabo Verde",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "CZK",
+   "currency": "Czech koruna",
+   "symbols": [
+    "Kč"
+   ],
+   "where": "Czechia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "DJF",
+   "currency": "Djiboutian franc",
+   "symbols": [
+    "Fdj"
+   ],
+   "where": "Djibouti",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "DKK",
+   "currency": "Danish krone",
+   "symbols": [
+    "kr.",
+    "kr"
+   ],
+   "where": "Denmark, Greenland, Faroe Islands",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "DOP",
+   "currency": "Dominican peso",
+   "symbols": [
+    "RD$",
+    "$"
+   ],
+   "where": "Dominican Republic",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "DZD",
+   "currency": "Algerian dinar",
+   "symbols": [
+    "د.ج",
+    "دج",
+    "DA"
+   ],
+   "where": "Algeria",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "EGP",
+   "currency": "Egyptian pound",
+   "symbols": [
+    "E£",
+    "ج.م",
+    "£"
+   ],
+   "where": "Egypt",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ERN",
+   "currency": "Eritrean nakfa",
+   "symbols": [
+    "Nfk",
+    "Nkf"
+   ],
+   "where": "Eritrea",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ETB",
+   "currency": "Ethiopian birr",
+   "symbols": [
+    "Br",
+    "ብር"
+   ],
+   "where": "Ethiopia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "EUR",
+   "currency": "Euro",
+   "symbols": [
+    "€"
+   ],
+   "where": "Eurozone (21 countries incl. Bulgaria from 2026) and others",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "FJD",
+   "currency": "Fiji dollar",
+   "symbols": [
+    "$",
+    "FJ$"
+   ],
+   "where": "Fiji",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "FKP",
+   "currency": "Falkland Islands pound",
+   "symbols": [
+    "£",
+    "FK£"
+   ],
+   "where": "Falkland Islands",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GBP",
+   "currency": "Pound sterling",
+   "symbols": [
+    "£"
+   ],
+   "where": "United Kingdom, Crown Dependencies",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GEL",
+   "currency": "Georgian lari",
+   "symbols": [
+    "₾",
+    "ლ",
+    "ლარი"
+   ],
+   "where": "Georgia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GHS",
+   "currency": "Ghanaian cedi",
+   "symbols": [
+    "₵",
+    "GH₵",
+    "GH¢"
+   ],
+   "where": "Ghana",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GIP",
+   "currency": "Gibraltar pound",
+   "symbols": [
+    "£"
+   ],
+   "where": "Gibraltar",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GMD",
+   "currency": "Gambian dalasi",
+   "symbols": [
+    "D"
+   ],
+   "where": "Gambia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GNF",
+   "currency": "Guinean franc",
+   "symbols": [
+    "FG",
+    "GFr"
+   ],
+   "where": "Guinea",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GTQ",
+   "currency": "Guatemalan quetzal",
+   "symbols": [
+    "Q"
+   ],
+   "where": "Guatemala",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "GYD",
+   "currency": "Guyanese dollar",
+   "symbols": [
+    "$",
+    "G$"
+   ],
+   "where": "Guyana",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "HKD",
+   "currency": "Hong Kong dollar",
+   "symbols": [
+    "$",
+    "HK$",
+    "元",
+    "圓"
+   ],
+   "where": "Hong Kong",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "HNL",
+   "currency": "Honduran lempira",
+   "symbols": [
+    "L"
+   ],
+   "where": "Honduras",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "HTG",
+   "currency": "Haitian gourde",
+   "symbols": [
+    "G"
+   ],
+   "where": "Haiti",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "HUF",
+   "currency": "Hungarian forint",
+   "symbols": [
+    "Ft",
+    "ft"
+   ],
+   "where": "Hungary",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "IDR",
+   "currency": "Indonesian rupiah",
+   "symbols": [
+    "Rp"
+   ],
+   "where": "Indonesia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ILS",
+   "currency": "Israeli new shekel",
+   "symbols": [
+    "₪",
+    "ש״ח"
+   ],
+   "where": "Israel, Palestine",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "INR",
+   "currency": "Indian rupee",
+   "symbols": [
+    "₹",
+    "Rs"
+   ],
+   "where": "India, Bhutan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "IQD",
+   "currency": "Iraqi dinar",
+   "symbols": [
+    "ع.د",
+    "IQD"
+   ],
+   "where": "Iraq",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "IRR",
+   "currency": "Iranian rial",
+   "symbols": [
+    "﷼",
+    "ریال",
+    "تومان"
+   ],
+   "where": "Iran",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ISK",
+   "currency": "Icelandic króna",
+   "symbols": [
+    "kr",
+    "Íkr"
+   ],
+   "where": "Iceland",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "JMD",
+   "currency": "Jamaican dollar",
+   "symbols": [
+    "$",
+    "J$"
+   ],
+   "where": "Jamaica",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "JOD",
+   "currency": "Jordanian dinar",
+   "symbols": [
+    "د.ا",
+    "دينار",
+    "ينار",
+    "JD"
+   ],
+   "where": "Jordan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "JPY",
+   "currency": "Japanese yen",
+   "symbols": [
+    "¥",
+    "円",
+    "￥"
+   ],
+   "where": "Japan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KES",
+   "currency": "Kenyan shilling",
+   "symbols": [
+    "KSh",
+    "Sh"
+   ],
+   "where": "Kenya",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KGS",
+   "currency": "Kyrgyz som",
+   "symbols": [
+    "⃀",
+    "сом",
+    "som"
+   ],
+   "where": "Kyrgyzstan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KHR",
+   "currency": "Cambodian riel",
+   "symbols": [
+    "៛"
+   ],
+   "where": "Cambodia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KMF",
+   "currency": "Comorian franc",
+   "symbols": [
+    "CF"
+   ],
+   "where": "Comoros",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KPW",
+   "currency": "North Korean won",
+   "symbols": [
+    "₩",
+    "원"
+   ],
+   "where": "North Korea",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KRW",
+   "currency": "South Korean won",
+   "symbols": [
+    "₩",
+    "원",
+    "￦"
+   ],
+   "where": "South Korea",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KWD",
+   "currency": "Kuwaiti dinar",
+   "symbols": [
+    "د.ك",
+    "ك",
+    "KD"
+   ],
+   "where": "Kuwait",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KYD",
+   "currency": "Cayman Islands dollar",
+   "symbols": [
+    "$",
+    "CI$"
+   ],
+   "where": "Cayman Islands",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "KZT",
+   "currency": "Kazakhstani tenge",
+   "symbols": [
+    "₸"
+   ],
+   "where": "Kazakhstan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "LAK",
+   "currency": "Lao kip",
+   "symbols": [
+    "₭",
+    "₭N"
+   ],
+   "where": "Laos",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "LBP",
+   "currency": "Lebanese pound",
+   "symbols": [
+    "ل.ل",
+    "LL",
+    "£"
+   ],
+   "where": "Lebanon",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "LKR",
+   "currency": "Sri Lankan rupee",
+   "symbols": [
+    "Rs",
+    "රු",
+    "ரூ",
+    "₨"
+   ],
+   "where": "Sri Lanka",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "LRD",
+   "currency": "Liberian dollar",
+   "symbols": [
+    "$",
+    "L$",
+    "LD$"
+   ],
+   "where": "Liberia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "LSL",
+   "currency": "Lesotho loti",
+   "symbols": [
+    "L",
+    "M"
+   ],
+   "where": "Lesotho",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "LYD",
+   "currency": "Libyan dinar",
+   "symbols": [
+    "ل.د",
+    "LD"
+   ],
+   "where": "Libya",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MAD",
+   "currency": "Moroccan dirham",
+   "symbols": [
+    "د.م.",
+    "DH",
+    "Dh"
+   ],
+   "where": "Morocco, Western Sahara",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MDL",
+   "currency": "Moldovan leu",
+   "symbols": [
+    "L",
+    "lei"
+   ],
+   "where": "Moldova",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MGA",
+   "currency": "Malagasy ariary",
+   "symbols": [
+    "Ar"
+   ],
+   "where": "Madagascar",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MKD",
+   "currency": "Macedonian denar",
+   "symbols": [
+    "ден",
+    "den"
+   ],
+   "where": "North Macedonia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MMK",
+   "currency": "Myanmar kyat",
+   "symbols": [
+    "K",
+    "Ks"
+   ],
+   "where": "Myanmar",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MNT",
+   "currency": "Mongolian tögrög",
+   "symbols": [
+    "₮"
+   ],
+   "where": "Mongolia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MOP",
+   "currency": "Macanese pataca",
+   "symbols": [
+    "MOP$",
+    "$",
+    "圓"
+   ],
+   "where": "Macau",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MRU",
+   "currency": "Mauritanian ouguiya",
+   "symbols": [
+    "UM"
+   ],
+   "where": "Mauritania",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MUR",
+   "currency": "Mauritian rupee",
+   "symbols": [
+    "₨",
+    "Rs"
+   ],
+   "where": "Mauritius",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MVR",
+   "currency": "Maldivian rufiyaa",
+   "symbols": [
+    "⃂",
+    "Rf",
+    "MRf",
+    "ރ."
+   ],
+   "where": "Maldives",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MWK",
+   "currency": "Malawian kwacha",
+   "symbols": [
+    "MK",
+    "K"
+   ],
+   "where": "Malawi",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MXN",
+   "currency": "Mexican peso",
+   "symbols": [
+    "$",
+    "MX$",
+    "Mex$"
+   ],
+   "where": "Mexico",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MYR",
+   "currency": "Malaysian ringgit",
+   "symbols": [
+    "RM"
+   ],
+   "where": "Malaysia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "MZN",
+   "currency": "Mozambican metical",
+   "symbols": [
+    "MT",
+    "MTn"
+   ],
+   "where": "Mozambique",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "NAD",
+   "currency": "Namibian dollar",
+   "symbols": [
+    "$",
+    "N$"
+   ],
+   "where": "Namibia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "NGN",
+   "currency": "Nigerian naira",
+   "symbols": [
+    "₦"
+   ],
+   "where": "Nigeria",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "NIO",
+   "currency": "Nicaraguan córdoba",
+   "symbols": [
+    "C$"
+   ],
+   "where": "Nicaragua",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "NOK",
+   "currency": "Norwegian krone",
+   "symbols": [
+    "kr"
+   ],
+   "where": "Norway",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "NPR",
+   "currency": "Nepalese rupee",
+   "symbols": [
+    "रु",
+    "Rs",
+    "₨"
+   ],
+   "where": "Nepal",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "NZD",
+   "currency": "New Zealand dollar",
+   "symbols": [
+    "$",
+    "NZ$"
+   ],
+   "where": "New Zealand, Cook Islands, Niue, Pitcairn, Tokelau",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "OMR",
+   "currency": "Omani rial",
+   "symbols": [
+    "⃄",
+    "ر.ع.",
+    "ر.ع",
+    "RO"
+   ],
+   "where": "Oman",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "PAB",
+   "currency": "Panamanian balboa",
+   "symbols": [
+    "B/."
+   ],
+   "where": "Panama",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "PEN",
+   "currency": "Peruvian sol",
+   "symbols": [
+    "S/",
+    "S/."
+   ],
+   "where": "Peru",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "PGK",
+   "currency": "Papua New Guinean kina",
+   "symbols": [
+    "K"
+   ],
+   "where": "Papua New Guinea",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "PHP",
+   "currency": "Philippine peso",
+   "symbols": [
+    "₱"
+   ],
+   "where": "Philippines",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "PKR",
+   "currency": "Pakistani rupee",
+   "symbols": [
+    "Rs",
+    "₨",
+    "روپیہ"
+   ],
+   "where": "Pakistan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "PLN",
+   "currency": "Polish złoty",
+   "symbols": [
+    "zł"
+   ],
+   "where": "Poland",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "PYG",
+   "currency": "Paraguayan guaraní",
+   "symbols": [
+    "₲"
+   ],
+   "where": "Paraguay",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "QAR",
+   "currency": "Qatari riyal",
+   "symbols": [
+    "ر.ق",
+    "QR"
+   ],
+   "where": "Qatar",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "RON",
+   "currency": "Romanian leu",
+   "symbols": [
+    "lei"
+   ],
+   "where": "Romania",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "RSD",
+   "currency": "Serbian dinar",
+   "symbols": [
+    "дин.",
+    "din.",
+    "RSD"
+   ],
+   "where": "Serbia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "RUB",
+   "currency": "Russian ruble",
+   "symbols": [
+    "₽",
+    "руб."
+   ],
+   "where": "Russia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "RWF",
+   "currency": "Rwandan franc",
+   "symbols": [
+    "FRw",
+    "R₣",
+    "RF"
+   ],
+   "where": "Rwanda",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SAR",
+   "currency": "Saudi riyal",
+   "symbols": [
+    "⃁",
+    "ر.س",
+    "SR",
+    "﷼"
+   ],
+   "where": "Saudi Arabia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SBD",
+   "currency": "Solomon Islands dollar",
+   "symbols": [
+    "$",
+    "SI$"
+   ],
+   "where": "Solomon Islands",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SCR",
+   "currency": "Seychelles rupee",
+   "symbols": [
+    "₨",
+    "SR",
+    "SRe"
+   ],
+   "where": "Seychelles",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SDG",
+   "currency": "Sudanese pound",
+   "symbols": [
+    "ج.س.",
+    "LS",
+    "SDG"
+   ],
+   "where": "Sudan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SEK",
+   "currency": "Swedish krona",
+   "symbols": [
+    "kr"
+   ],
+   "where": "Sweden",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SGD",
+   "currency": "Singapore dollar",
+   "symbols": [
+    "$",
+    "S$"
+   ],
+   "where": "Singapore",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SHP",
+   "currency": "Saint Helena pound",
+   "symbols": [
+    "£"
+   ],
+   "where": "Saint Helena, Ascension, Tristan da Cunha",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SLE",
+   "currency": "Sierra Leonean leone",
+   "symbols": [
+    "Le"
+   ],
+   "where": "Sierra Leone",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SOS",
+   "currency": "Somali shilling",
+   "symbols": [
+    "Sh.So.",
+    "Sh"
+   ],
+   "where": "Somalia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SRD",
+   "currency": "Surinamese dollar",
+   "symbols": [
+    "$",
+    "Sr$"
+   ],
+   "where": "Suriname",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SSP",
+   "currency": "South Sudanese pound",
+   "symbols": [
+    "£",
+    "SS£"
+   ],
+   "where": "South Sudan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "STN",
+   "currency": "São Tomé and Príncipe dobra",
+   "symbols": [
+    "Db"
+   ],
+   "where": "São Tomé and Príncipe",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SVC",
+   "currency": "Salvadoran colón",
+   "symbols": [
+    "₡"
+   ],
+   "where": "El Salvador (USD in practice)",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SYP",
+   "currency": "Syrian pound",
+   "symbols": [
+    "£S",
+    "ل.س",
+    "LS"
+   ],
+   "where": "Syria",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "SZL",
+   "currency": "Swazi lilangeni",
+   "symbols": [
+    "L",
+    "E"
+   ],
+   "where": "Eswatini",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "THB",
+   "currency": "Thai baht",
+   "symbols": [
+    "฿"
+   ],
+   "where": "Thailand",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TJS",
+   "currency": "Tajikistani somoni",
+   "symbols": [
+    "SM",
+    "смн",
+    "TJS"
+   ],
+   "where": "Tajikistan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TMT",
+   "currency": "Turkmen manat",
+   "symbols": [
+    "m",
+    "T"
+   ],
+   "where": "Turkmenistan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TND",
+   "currency": "Tunisian dinar",
+   "symbols": [
+    "د.ت",
+    "DT"
+   ],
+   "where": "Tunisia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TOP",
+   "currency": "Tongan paʻanga",
+   "symbols": [
+    "T$",
+    "PT"
+   ],
+   "where": "Tonga",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TRY",
+   "currency": "Turkish lira",
+   "symbols": [
+    "₺",
+    "TL"
+   ],
+   "where": "Türkiye, Northern Cyprus",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TTD",
+   "currency": "Trinidad and Tobago dollar",
+   "symbols": [
+    "$",
+    "TT$"
+   ],
+   "where": "Trinidad and Tobago",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TWD",
+   "currency": "New Taiwan dollar",
+   "symbols": [
+    "$",
+    "NT$",
+    "元",
+    "圓"
+   ],
+   "where": "Taiwan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "TZS",
+   "currency": "Tanzanian shilling",
+   "symbols": [
+    "TSh"
+   ],
+   "where": "Tanzania",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "UAH",
+   "currency": "Ukrainian hryvnia",
+   "symbols": [
+    "₴",
+    "грн"
+   ],
+   "where": "Ukraine",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "UGX",
+   "currency": "Ugandan shilling",
+   "symbols": [
+    "USh"
+   ],
+   "where": "Uganda",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "USD",
+   "currency": "United States dollar",
+   "symbols": [
+    "$",
+    "US$"
+   ],
+   "where": "United States, Ecuador, El Salvador, Panama, Timor-Leste, Zimbabwe and others",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "UYU",
+   "currency": "Uruguayan peso",
+   "symbols": [
+    "$",
+    "$U"
+   ],
+   "where": "Uruguay",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "UZS",
+   "currency": "Uzbekistani soʻm",
+   "symbols": [
+    "soʻm",
+    "сўм"
+   ],
+   "where": "Uzbekistan",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "VES",
+   "currency": "Venezuelan bolívar soberano",
+   "symbols": [
+    "Bs.",
+    "Bs.S"
+   ],
+   "where": "Venezuela",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "VED",
+   "currency": "Venezuelan bolívar digital",
+   "symbols": [
+    "Bs.D"
+   ],
+   "where": "Venezuela",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "VND",
+   "currency": "Vietnamese đồng",
+   "symbols": [
+    "₫",
+    "đ"
+   ],
+   "where": "Vietnam",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "VUV",
+   "currency": "Vanuatu vatu",
+   "symbols": [
+    "VT"
+   ],
+   "where": "Vanuatu",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "WST",
+   "currency": "Samoan tālā",
+   "symbols": [
+    "WS$",
+    "T"
+   ],
+   "where": "Samoa",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "XAF",
+   "currency": "Central African CFA franc",
+   "symbols": [
+    "FCFA",
+    "F.CFA"
+   ],
+   "where": "Cameroon, CAR, Chad, Congo, Equatorial Guinea, Gabon",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "XCD",
+   "currency": "East Caribbean dollar",
+   "symbols": [
+    "$",
+    "EC$"
+   ],
+   "where": "OECS countries",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "XCG",
+   "currency": "Caribbean guilder",
+   "symbols": [
+    "Cg"
+   ],
+   "where": "Curaçao, Sint Maarten (replaced ANG in 2025)",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "XOF",
+   "currency": "West African CFA franc",
+   "symbols": [
+    "CFA",
+    "F CFA"
+   ],
+   "where": "Benin, Burkina Faso, Côte d'Ivoire, Guinea-Bissau, Mali, Niger, Senegal, Togo",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "XPF",
+   "currency": "CFP franc",
+   "symbols": [
+    "₣",
+    "F",
+    "XPF"
+   ],
+   "where": "French Polynesia, New Caledonia, Wallis and Futuna",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "YER",
+   "currency": "Yemeni rial",
+   "symbols": [
+    "﷼",
+    "ر.ي"
+   ],
+   "where": "Yemen",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ZAR",
+   "currency": "South African rand",
+   "symbols": [
+    "R"
+   ],
+   "where": "South Africa, Lesotho, Namibia, Eswatini",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ZMW",
+   "currency": "Zambian kwacha",
+   "symbols": [
+    "K",
+    "ZK"
+   ],
+   "where": "Zambia",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ZWG",
+   "currency": "Zimbabwe Gold",
+   "symbols": [
+    "ZiG"
+   ],
+   "where": "Zimbabwe",
+   "status": "active",
+   "in_font": true
+  },
+  {
+   "code": "ANG",
+   "currency": "Netherlands Antillean guilder",
+   "symbols": [
+    "ƒ",
+    "NAƒ"
+   ],
+   "where": "replaced by XCG (2025)",
+   "status": "withdrawn",
+   "in_font": true
+  },
+  {
+   "code": "BGN",
+   "currency": "Bulgarian lev",
+   "symbols": [
+    "лв"
+   ],
+   "where": "replaced by EUR (1 Jan 2026)",
+   "status": "withdrawn",
+   "in_font": true
+  },
+  {
+   "code": "HRK",
+   "currency": "Croatian kuna",
+   "symbols": [
+    "kn"
+   ],
+   "where": "replaced by EUR (2023)",
+   "status": "withdrawn",
+   "in_font": true
+  },
+  {
+   "code": "SLL",
+   "currency": "Sierra Leonean leone (old)",
+   "symbols": [
+    "Le"
+   ],
+   "where": "replaced by SLE (2022-2024)",
+   "status": "withdrawn",
+   "in_font": true
+  },
+  {
+   "code": "CUC",
+   "currency": "Cuban convertible peso",
+   "symbols": [
+    "CUC$"
+   ],
+   "where": "withdrawn (2021)",
+   "status": "withdrawn",
+   "in_font": true
+  },
+  {
+   "code": "ZWL",
+   "currency": "Zimbabwean dollar",
+   "symbols": [
+    "Z$"
+   ],
+   "where": "replaced by ZWG (2024)",
+   "status": "withdrawn",
+   "in_font": true
+  },
+  {
+   "code": "MRO",
+   "currency": "Mauritanian ouguiya (old)",
+   "symbols": [
+    "UM"
+   ],
+   "where": "replaced by MRU (2018)",
+   "status": "withdrawn",
+   "in_font": true
+  },
+  {
+   "code": "STD",
+   "currency": "Dobra (old)",
+   "symbols": [
+    "Db"
+   ],
+   "where": "replaced by STN (2018)",
+   "status": "withdrawn",
+   "in_font": true
+  }
+ ],
+ "crypto": [
+  {
+   "code": "BTC",
+   "currency": "Bitcoin",
+   "symbols": [
+    "₿",
+    "Ƀ"
+   ],
+   "in_font": true
+  },
+  {
+   "code": "ETH",
+   "currency": "Ether",
+   "symbols": [
+    "Ξ"
+   ],
+   "in_font": true
+  },
+  {
+   "code": "LTC",
+   "currency": "Litecoin",
+   "symbols": [
+    "Ł"
+   ],
+   "in_font": true
+  },
+  {
+   "code": "XMR",
+   "currency": "Monero",
+   "symbols": [
+    "ɱ"
+   ],
+   "in_font": true
+  },
+  {
+   "code": "DOGE",
+   "currency": "Dogecoin",
+   "symbols": [
+    "Ð"
+   ],
+   "in_font": true
+  },
+  {
+   "code": "ADA",
+   "currency": "Cardano",
+   "symbols": [
+    "₳"
+   ],
+   "in_font": true
+  },
+  {
+   "code": "USDT",
+   "currency": "Tether",
+   "symbols": [
+    "₮"
+   ],
+   "in_font": true
+  },
+  {
+   "code": "XRP",
+   "currency": "XRP",
+   "symbols": [
+    "XRP"
+   ],
+   "in_font": true
+  }
+ ],
+ "emoji_not_in_font": [
+  {
+   "symbol": "💲",
+   "codepoints": "U+1F4B2",
+   "label": "Heavy dollar sign"
+  },
+  {
+   "symbol": "💱",
+   "codepoints": "U+1F4B1",
+   "label": "Currency exchange"
+  },
+  {
+   "symbol": "💰",
+   "codepoints": "U+1F4B0",
+   "label": "Money bag"
+  },
+  {
+   "symbol": "💴",
+   "codepoints": "U+1F4B4",
+   "label": "Banknote with yen sign"
+  },
+  {
+   "symbol": "💵",
+   "codepoints": "U+1F4B5",
+   "label": "Banknote with dollar sign"
+  },
+  {
+   "symbol": "💶",
+   "codepoints": "U+1F4B6",
+   "label": "Banknote with euro sign"
+  },
+  {
+   "symbol": "💷",
+   "codepoints": "U+1F4B7",
+   "label": "Banknote with pound sign"
+  },
+  {
+   "symbol": "💸",
+   "codepoints": "U+1F4B8",
+   "label": "Money with wings"
+  },
+  {
+   "symbol": "💹",
+   "codepoints": "U+1F4B9",
+   "label": "Chart with upwards trend and yen sign"
+  },
+  {
+   "symbol": "💳",
+   "codepoints": "U+1F4B3",
+   "label": "Credit card"
+  },
+  {
+   "symbol": "🪙",
+   "codepoints": "U+1FA99",
+   "label": "Coin"
+  }
+ ]
+}
