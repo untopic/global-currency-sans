@@ -4,6 +4,13 @@
 
 **[Live preview & type tester →](https://untopic.github.io/global-currency-sans/)**
 
+<a href="https://untopic.github.io/global-currency-sans/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
+    <img src="docs/screenshots/hero.png" alt="Global Currency Sans website: the family name set large above the dirham, dollar, euro, pound, yen, rupee, ruble and baht signs">
+  </picture>
+</a>
+
 ![License: OFL 1.1](https://img.shields.io/badge/license-OFL%201.1-blue)
 ![Unicode 18.0](https://img.shields.io/badge/Unicode-18.0-informational)
 ![Symbols: 294](https://img.shields.io/badge/currency%20symbols-294-success)
@@ -100,6 +107,26 @@ lists of GlyphView, Wise, symbl.cc, type.today, Google Noto, Font Awesome and
 `changecoin/currency-font`. Every symbol on every list renders.
 
 ## Preview
+
+The website is live at **https://untopic.github.io/global-currency-sans/**.
+
+**Specimens:** prices in every weight, from Light to Black.
+
+![Specimens: prices set in Light, Regular, Bold and Black](docs/screenshots/specimens.png)
+
+**Type tester:** edit any line, set the size and alignment.
+
+![Type tester with sample lines in four weights and a paragraph mixing many currencies](docs/screenshots/tester.png)
+
+**Glyphs:** every currency sign, with an inspector showing metrics and outlines in each weight.
+
+![Glyph inspector showing the UAE dirham sign next to the grid of all currency signs](docs/screenshots/glyphs.png)
+
+**Download:** every font file, the licence and a ready-to-copy `@font-face` rule.
+
+![Download list with the variable and static fonts, next to a CSS snippet](docs/screenshots/download.png)
+
+### Files
 
 - [`specimen/index.html`](specimen/index.html): a single-file specimen with a weight
   slider. The font is embedded, so it opens straight from disk.
