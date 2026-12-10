@@ -1,0 +1,46 @@
+# Global Currency Sans
+
+> Free, open-source sans-serif font with every currency symbol: all 66 Unicode 18.0 currency signs (including the new UAE dirham, Saudi riyal, Omani rial and rufiyaa), the symbols of all 155 ISO 4217 currencies and the main crypto signs. Variable font, weights 300–900. SIL Open Font License.
+
+Global Currency Sans is a neo-grotesque (Helvetica-style) sans-serif typeface by Miguel Medina (Untopic.com), 2026. It is made to set prices, invoices, tables and financial interfaces in any currency with one font. Latin, Greek, Cyrillic, figures and most currency signs come from Inter; signs and local abbreviations in other scripts (Arabic, Armenian, Bengali, Devanagari, Ethiopic, Georgian, Gujarati, Hebrew, Khmer, N'Ko, Sinhala, Tamil, Thaana, Thai, Wancho, CJK) come from Noto. The four newest Unicode currency signs were drawn for this font: U+20C1 Saudi riyal, U+20C2 Maldivian rufiyaa, U+20C3 UAE dirham and U+20C4 Omani rial. Most system fonts do not have them yet.
+
+Key facts:
+
+- Coverage: 66 of 67 Unicode 18.0 currency signs (General Category Sc; only the historic U+20A0 euro-currency sign is left out on purpose), the symbols and local abbreviations of all 155 active ISO 4217 currencies, and crypto signs (₿ Ξ Ł ɱ).
+- Formats: variable TTF and WOFF2 (weight axis 300–900), static Light 300, Regular 400, Bold 700, Black 900.
+- License: SIL Open Font License 1.1. Free for personal and commercial use.
+- Glyphs: 7,687; mapped characters: 4,592.
+- Unicode currency signs in the font: $ ¢ £ ¤ ¥ ֏ ؋ ߾ ߿ ৲ ৳ ৻ ૱ ௹ ฿ ៛ ₡ ₢ ₣ ₤ ₥ ₦ ₧ ₨ ₩ ₪ ₫ € ₭ ₮ ₯ ₰ ₱ ₲ ₳ ₴ ₵ ₶ ₷ ₸ ₹ ₺ ₻ ₼ ₽ ₾ ₿ ⃀ ⃁ ⃂ ⃃ ⃄ ꠸ ﷼ ﹩ ＄ ￠ ￡ ￥ ￦ 𑿝 𑿞 𑿟 𑿠 𞋿 𞲰
+- Other currency signs in the font: ƒ, ℳ, Ξ, Ł, ɱ, Ð, Đ, 元, 圆, 圓, 円, 銭, 角, 块, 원, 전, ࢐, ࢑, ৴, ৵, ৶, ৷, ৸, ৹, 🄏
+
+## Use on the web
+
+```css
+@font-face {
+  font-family: "Global Currency Sans";
+  src: url("GlobalCurrencySans-VF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+.price { font-family: "Global Currency Sans", sans-serif; }
+```
+
+UAE dirham: `&#x20C3;` (U+20C3). Saudi riyal: `&#x20C1;` (U+20C1). Omani rial: `&#x20C4;` (U+20C4). Rufiyaa: `&#x20C2;` (U+20C2).
+
+## Downloads
+
+- [All fonts (zip)](https://untopic.github.io/global-currency-sans/download/GlobalCurrencySans.zip): variable and static, TTF and WOFF2, with the licence
+- [Variable font, TTF](https://untopic.github.io/global-currency-sans/download/GlobalCurrencySans-VF.ttf)
+- [Variable font, WOFF2](https://untopic.github.io/global-currency-sans/fonts/GlobalCurrencySans-VF.woff2)
+
+## Docs
+
+- [Website](https://untopic.github.io/global-currency-sans/): specimens, type tester, glyph inspector, downloads
+- [Source code and README](https://github.com/untopic/global-currency-sans)
+- [Complete list of currency symbols](https://raw.githubusercontent.com/untopic/global-currency-sans/main/CURRENCY_SYMBOLS.md): every symbol, code point, currency and whether the font draws it
+- [Symbol data, JSON](https://raw.githubusercontent.com/untopic/global-currency-sans/main/data/currency-symbols.json)
+- [Coverage check against public currency lists](https://raw.githubusercontent.com/untopic/global-currency-sans/main/SOURCE_COVERAGE.md)
+
+## Optional
+
+- [License](https://untopic.github.io/global-currency-sans/download/OFL.txt)

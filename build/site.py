@@ -8,6 +8,7 @@ Build the preview website into site/.
 Run after build.py and generate.py:  .venv/bin/python build/site.py
 Preview with a local server (the page loads the fonts by relative URL).
 """
+import datetime
 import html
 import json
 import os
@@ -21,6 +22,9 @@ SITE = os.path.join(ROOT, "site")
 FONTS = os.path.join(ROOT, "fonts")
 NEW = {"U+20C1", "U+20C2", "U+20C3", "U+20C4"}
 STYLES = [(300, "Light"), (400, "Regular"), (700, "Bold"), (900, "Black")]
+SITE_URL = "https://untopic.github.io/global-currency-sans/"
+REPO_URL = "https://github.com/untopic/global-currency-sans"
+TODAY = datetime.date.today().isoformat()
 
 
 def kb(path):
@@ -87,8 +91,31 @@ def main():
     styles_html = "".join(
         f'<li style="font-weight:{w}"><span>{s}</span><span class="mute">{w}</span></li>' for w, s in STYLES)
 
+    desc = (f"Free, open-source sans-serif font with every currency symbol: all {sc_in} Unicode 18.0 "
+            f"currency signs (including the new UAE dirham, Saudi riyal, Omani rial and rufiyaa), "
+            f"the symbols of all {iso_active} ISO 4217 currencies and the main crypto signs. "
+            f"Variable font, weights 300–900. SIL Open Font License.")
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Global Currency Sans",
+        "description": desc,
+        "url": SITE_URL,
+        "image": SITE_URL + "og.png",
+        "codeRepository": REPO_URL,
+        "license": "https://openfontlicense.org/open-font-license-official-text/",
+        "isAccessibleForFree": True,
+        "keywords": "currency font, currency symbols, Unicode 18.0, ISO 4217, variable font",
+        "version": "1.000",
+        "dateModified": TODAY,
+        "author": {"@type": "Person", "name": "Miguel Medina", "url": "https://untopic.com"},
+        "publisher": {"@type": "Organization", "name": "Untopic", "url": "https://untopic.com"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }, ensure_ascii=False).replace("</", "<\\/")
+
     page = TEMPLATE
     for k, v in {
+        "%%DESC%%": html.escape(desc), "%%URL%%": SITE_URL, "%%JSONLD%%": jsonld,
         "%%DATA%%": data_js, "%%ZIP%%": kb(zpath), "%%SIZES%%": sizes_html, "%%DOWNLOADS%%": dl_html,
         "%%STYLES%%": styles_html, "%%GLYPHS%%": f"{glyph_count:,}", "%%CHARS%%": f"{cmap_count:,}",
         "%%SC_IN%%": str(sc_in), "%%SC_TOTAL%%": str(sc_total), "%%ISO%%": str(iso_active),
@@ -98,15 +125,99 @@ def main():
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(page)
     print("site/index.html")
 
+    # Search engines: social preview image and sitemap.
+    og_src = os.path.join(ROOT, "docs", "screenshots", "hero.png")
+    if os.path.exists(og_src):
+        shutil.copy(og_src, os.path.join(SITE, "og.png"))
+    open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{SITE_URL}</loc><lastmod>{TODAY}</lastmod></url>\n"
+        f"  <url><loc>{SITE_URL}llms.txt</loc><lastmod>{TODAY}</lastmod></url>\n"
+        "</urlset>\n")
+    # GitHub Pages skips files starting with "_" or "." only under Jekyll; keep it off.
+    open(os.path.join(SITE, ".nojekyll"), "w").close()
+
+    # AI models: llms.txt (https://llmstxt.org), a plain-Markdown summary of the site.
+    others = ", ".join(r["symbol"] for r in d["other_currency_signs"] if r["in_font"])
+    sc = " ".join(r["symbol"] for r in d["unicode_currency_symbols"] if r["in_font"])
+    raw = REPO_URL.replace("github.com", "raw.githubusercontent.com") + "/main/"
+    open(os.path.join(SITE, "llms.txt"), "w", encoding="utf-8").write(f"""# Global Currency Sans
+
+> {desc}
+
+Global Currency Sans is a neo-grotesque (Helvetica-style) sans-serif typeface by Miguel Medina (Untopic.com), 2026. It is made to set prices, invoices, tables and financial interfaces in any currency with one font. Latin, Greek, Cyrillic, figures and most currency signs come from Inter; signs and local abbreviations in other scripts (Arabic, Armenian, Bengali, Devanagari, Ethiopic, Georgian, Gujarati, Hebrew, Khmer, N'Ko, Sinhala, Tamil, Thaana, Thai, Wancho, CJK) come from Noto. The four newest Unicode currency signs were drawn for this font: U+20C1 Saudi riyal, U+20C2 Maldivian rufiyaa, U+20C3 UAE dirham and U+20C4 Omani rial. Most system fonts do not have them yet.
+
+Key facts:
+
+- Coverage: {sc_in} of {sc_total} Unicode 18.0 currency signs (General Category Sc; only the historic U+20A0 euro-currency sign is left out on purpose), the symbols and local abbreviations of all {iso_active} active ISO 4217 currencies, and crypto signs (₿ Ξ Ł ɱ).
+- Formats: variable TTF and WOFF2 (weight axis 300–900), static Light 300, Regular 400, Bold 700, Black 900.
+- License: SIL Open Font License 1.1. Free for personal and commercial use.
+- Glyphs: {glyph_count:,}; mapped characters: {cmap_count:,}.
+- Unicode currency signs in the font: {sc}
+- Other currency signs in the font: {others}
+
+## Use on the web
+
+```css
+@font-face {{
+  font-family: "Global Currency Sans";
+  src: url("GlobalCurrencySans-VF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}}
+.price {{ font-family: "Global Currency Sans", sans-serif; }}
+```
+
+UAE dirham: `&#x20C3;` (U+20C3). Saudi riyal: `&#x20C1;` (U+20C1). Omani rial: `&#x20C4;` (U+20C4). Rufiyaa: `&#x20C2;` (U+20C2).
+
+## Downloads
+
+- [All fonts (zip)]({SITE_URL}download/GlobalCurrencySans.zip): variable and static, TTF and WOFF2, with the licence
+- [Variable font, TTF]({SITE_URL}download/GlobalCurrencySans-VF.ttf)
+- [Variable font, WOFF2]({SITE_URL}fonts/GlobalCurrencySans-VF.woff2)
+
+## Docs
+
+- [Website]({SITE_URL}): specimens, type tester, glyph inspector, downloads
+- [Source code and README]({REPO_URL})
+- [Complete list of currency symbols]({raw}CURRENCY_SYMBOLS.md): every symbol, code point, currency and whether the font draws it
+- [Symbol data, JSON]({raw}data/currency-symbols.json)
+- [Coverage check against public currency lists]({raw}SOURCE_COVERAGE.md)
+
+## Optional
+
+- [License]({SITE_URL}download/OFL.txt)
+""")
+    print("site/og.png, site/sitemap.xml, site/llms.txt")
+
 
 TEMPLATE = r"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Global Currency Sans</title>
-<meta name="description" content="Global Currency Sans by Miguel Medina - Untopic.com (2026): every currency symbol in one sans-serif, in a variable font and four weights.">
+<title>Global Currency Sans – free font with every currency symbol</title>
+<meta name="description" content="%%DESC%%">
 <meta name="author" content="Miguel Medina - Untopic.com">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="currency font, currency symbols font, money font, Unicode currency signs, ISO 4217, UAE dirham sign, Saudi riyal sign, Omani rial sign, rufiyaa sign, variable font, free font, OFL">
+<link rel="canonical" href="%%URL%%">
+<link rel="alternate" type="text/plain" title="LLM summary" href="%%URL%%llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Global Currency Sans">
+<meta property="og:title" content="Global Currency Sans – every currency symbol in one font">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:url" content="%%URL%%">
+<meta property="og:image" content="%%URL%%og.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Global Currency Sans set large above the dirham, dollar, euro, pound, yen, rupee, ruble and baht signs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Global Currency Sans – every currency symbol in one font">
+<meta name="twitter:description" content="%%DESC%%">
+<meta name="twitter:image" content="%%URL%%og.png">
+<script type="application/ld+json">%%JSONLD%%</script>
 <script>
 // apply the saved theme before first paint
 try { const t = localStorage.getItem("gcs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
