@@ -25,6 +25,7 @@ STYLES = [(300, "Light"), (400, "Regular"), (700, "Bold"), (900, "Black")]
 SITE_URL = "https://untopic.github.io/global-currency-sans/"
 REPO_URL = "https://github.com/untopic/global-currency-sans"
 TODAY = datetime.date.today().isoformat()
+INDEXNOW_KEY = "d924980822c1477fadb0acbf3986966f"  # IndexNow (Bing, Yandex...): proves we own the site
 
 
 def kb(path):
@@ -137,6 +138,7 @@ def main():
         "</urlset>\n")
     # GitHub Pages skips files starting with "_" or "." only under Jekyll; keep it off.
     open(os.path.join(SITE, ".nojekyll"), "w").close()
+    open(os.path.join(SITE, f"{INDEXNOW_KEY}.txt"), "w").write(INDEXNOW_KEY)
 
     # AI models: llms.txt (https://llmstxt.org), a plain-Markdown summary of the site.
     others = ", ".join(r["symbol"] for r in d["other_currency_signs"] if r["in_font"])
