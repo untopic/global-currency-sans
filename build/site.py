@@ -138,6 +138,9 @@ def main():
         "</urlset>\n")
     # GitHub Pages skips files starting with "_" or "." only under Jekyll; keep it off.
     open(os.path.join(SITE, ".nojekyll"), "w").close()
+    # Favicon and touch icon, the same as untopic.com.
+    for icon in ("favicon.png", "webclip.png"):
+        shutil.copy(os.path.join(ROOT, "assets", icon), os.path.join(SITE, icon))
     open(os.path.join(SITE, f"{INDEXNOW_KEY}.txt"), "w").write(INDEXNOW_KEY)
 
     # AI models: llms.txt (https://llmstxt.org), a plain-Markdown summary of the site.
@@ -202,6 +205,8 @@ TEMPLATE = r"""<!doctype html>
 <title>Global Currency Sans – free font with every currency symbol</title>
 <meta name="description" content="%%DESC%%">
 <meta name="author" content="Miguel Medina - Untopic.com">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" href="webclip.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="keywords" content="currency font, currency symbols font, money font, Unicode currency signs, ISO 4217, UAE dirham sign, Saudi riyal sign, Omani rial sign, rufiyaa sign, variable font, free font, OFL">
 <link rel="canonical" href="%%URL%%">
