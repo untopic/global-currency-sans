@@ -25,7 +25,7 @@ from fontTools.pens.boundsPen import BoundsPen
 
 sys.path.insert(0, os.path.dirname(__file__))
 import new_signs  # noqa: E402
-from new_signs import NEW_SIGNS, build_glyph  # noqa: E402
+from new_signs import NEW_SIGNS, EXTRA_GLYPHS, build_glyph  # noqa: E402
 from currency_data import EXCLUDED_FROM_FONT  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -163,7 +163,7 @@ def instance(path, wght, out):
 def add_new_signs(font, wght):
     glyf, hmtx = font["glyf"], font["hmtx"]
     order = font.getGlyphOrder()
-    for cp, (name, fn) in NEW_SIGNS.items():
+    for cp, (name, fn) in {**NEW_SIGNS, **EXTRA_GLYPHS}.items():
         g, adv, lsb = build_glyph(fn, wght)
         if name not in glyf.glyphs:
             order.append(name)
@@ -171,7 +171,7 @@ def add_new_signs(font, wght):
         g.recalcBounds(glyf)
         hmtx.metrics[name] = (adv, g.xMin)
         for t in font["cmap"].tables:
-            if t.isUnicode():
+            if t.isUnicode() and (cp <= 0xFFFF or t.format in (10, 12, 13)):
                 t.cmap[cp] = name
     font.setGlyphOrder(order)
     glyf.glyphOrder = order

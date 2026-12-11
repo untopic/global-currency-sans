@@ -313,6 +313,41 @@ def rufiyaa(w):
     return out
 
 
+def globe(w):
+    """U+1F310 GLOBE WITH MERIDIANS - a monoline globe after the Lucide
+    "globe" icon (ISC licence): a circle, a lens-shaped meridian and an
+    equator. The circle is cap height (with overshoot); the stroke follows
+    the font's stems."""
+    S = STEMS[w]
+    t = 0.5 * S + 30  # stroke (grows slower than the stems so the globe stays open)
+    Ro = CAP / 2 + 12  # outer radius, with round overshoot
+    Rc = Ro - t / 2  # ring centreline
+    cx, cy = Ro, CAP / 2
+    n = 8
+    ring_out = Contour(_arc_points(cx, cy, Ro, Ro, 0, 360, n))
+    ring_in = Contour(_arc_points(cx, cy, Ro - t, Ro - t, 0, 360, n))
+    # equator, running into the ring on both sides
+    e0, e1 = cx - Rc, cx + Rc
+    equator = poly((e0, cy - t / 2), (e0, cy + t / 2), (e1, cy + t / 2), (e1, cy - t / 2))
+    # meridian lens: two arcs of radius rho through the poles (Lucide: 14.5 / 10)
+    rho = 1.45 * Rc
+    d = math.sqrt(rho * rho - Rc * Rc)
+    a = math.degrees(math.atan2(Rc, d))  # half-angle of each arc
+    out = [clockwise(ring_out), counter_clockwise(ring_in), clockwise(equator)]
+    for ox, base in ((cx - d, 0), (cx + d, 180)):  # right arc, left arc
+        band = Contour(
+            arc(ox, cy, rho + t / 2, rho + t / 2, base - a, base + a, 3)
+            + arc(ox, cy, rho - t / 2, rho - t / 2, base + a, base - a, 3)
+        )
+        out.append(clockwise(band))
+    return out
+
+
+# Non-currency glyphs drawn for the font (not counted as currency signs).
+EXTRA_GLYPHS = {
+    0x1F310: ("u1F310", globe),
+}
+
 NEW_SIGNS = {
     0x20C1: ("uni20C1", saudi_riyal),
     0x20C2: ("uni20C2", rufiyaa),

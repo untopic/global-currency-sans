@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Global Currency Sans – every currency symbol in one font">
 <meta name="twitter:description" content="Free, open-source sans-serif font with every currency symbol: all 66 Unicode 18.0 currency signs (including the new UAE dirham, Saudi riyal, Omani rial and rufiyaa), the symbols of all 155 ISO 4217 currencies and the main crypto signs. Variable font, weights 300–900. SIL Open Font License.">
 <meta name="twitter:image" content="https://untopic.github.io/global-currency-sans/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Global Currency Sans", "description": "Free, open-source sans-serif font with every currency symbol: all 66 Unicode 18.0 currency signs (including the new UAE dirham, Saudi riyal, Omani rial and rufiyaa), the symbols of all 155 ISO 4217 currencies and the main crypto signs. Variable font, weights 300–900. SIL Open Font License.", "url": "https://untopic.github.io/global-currency-sans/", "image": "https://untopic.github.io/global-currency-sans/og.png", "codeRepository": "https://github.com/untopic/global-currency-sans", "license": "https://openfontlicense.org/open-font-license-official-text/", "isAccessibleForFree": true, "keywords": "currency font, currency symbols, Unicode 18.0, ISO 4217, variable font", "version": "1.000", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "Miguel Medina", "url": "https://untopic.com"}, "publisher": {"@type": "Organization", "name": "Untopic", "url": "https://untopic.com"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Global Currency Sans", "description": "Free, open-source sans-serif font with every currency symbol: all 66 Unicode 18.0 currency signs (including the new UAE dirham, Saudi riyal, Omani rial and rufiyaa), the symbols of all 155 ISO 4217 currencies and the main crypto signs. Variable font, weights 300–900. SIL Open Font License.", "url": "https://untopic.github.io/global-currency-sans/", "image": "https://untopic.github.io/global-currency-sans/og.png", "codeRepository": "https://github.com/untopic/global-currency-sans", "license": "https://openfontlicense.org/open-font-license-official-text/", "isAccessibleForFree": true, "keywords": "currency font, currency symbols, Unicode 18.0, ISO 4217, variable font", "version": "1.000", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "Miguel Medina", "url": "https://untopic.com"}, "publisher": {"@type": "Organization", "name": "Untopic", "url": "https://untopic.com"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script>
 // apply the saved theme before first paint
 try { const t = localStorage.getItem("gcs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -35,18 +35,18 @@ try { const t = localStorage.getItem("gcs-theme"); if (t) document.documentEleme
 
 :root {
   --bg: #ffffff; --fg: #0b0b0c; --mute: #77777e; --line: #e3e3e6; --soft: #f4f4f5;
-  --accent: #0a7d5a; --sel-bg: #0b0b0c; --sel-fg: #ffffff;
+  --accent: #0a7d5a; --hover: #00b877; --fab-hover: #3dffae; --sel-bg: #0b0b0c; --sel-fg: #ffffff;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #000000; --fg: #f4f4f2; --mute: #8b8b92; --line: #26262a; --soft: #121214;
-    --accent: #4fd1a1; --sel-bg: #f4f4f2; --sel-fg: #000000; color-scheme: dark;
+    --accent: #4fd1a1; --hover: #3dffae; --fab-hover: #00a36a; --sel-bg: #f4f4f2; --sel-fg: #000000; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #000000; --fg: #f4f4f2; --mute: #8b8b92; --line: #26262a; --soft: #121214;
-  --accent: #4fd1a1; --sel-bg: #f4f4f2; --sel-fg: #000000; color-scheme: dark;
+  --accent: #4fd1a1; --hover: #3dffae; --fab-hover: #00a36a; --sel-bg: #f4f4f2; --sel-fg: #000000; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -67,16 +67,21 @@ section > h2 { font-size: 15px; font-weight: 500; margin: 0 0 28px; }
 /* top bar */
 header { position: sticky; top: 0; z-index: 20; background: var(--bg); transition: background .2s; }
 header .wrap { display: flex; align-items: center; gap: 22px; height: 52px; }
-header .name { font-weight: 500; text-decoration: none; }
-header .crumb { color: var(--mute); }
+header .name { font-weight: 500; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+header .gh, header .pick, header .theme { flex: none; }
+header .crumb { color: var(--mute); white-space: nowrap; }
 header .spacer { flex: 1; }
+.globe { font-family: "GCS", sans-serif; font-variant-emoji: text; }
+.gh { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 8px; text-decoration: none; }
+.gh svg { width: 16px; height: 16px; }
+.gh:hover { color: var(--hover); }
 .pick { position: relative; display: inline-flex; }
 .pick select { appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 28px 4px 12px; cursor: pointer; }
 .pick select option { background: var(--bg); color: var(--fg); }
 .pick::after { content: "↕"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 11px; pointer-events: none; }
 .theme { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px 4px 8px; cursor: pointer; }
 .theme svg { width: 16px; height: 16px; }
-.theme:hover, .jump select:hover { color: var(--accent); }
+.theme:hover, .pick select:hover { color: var(--hover); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* hero */
@@ -102,7 +107,7 @@ details td { padding: 3px 0; border-bottom: 1px solid var(--line); }
 details td + td { text-align: right; color: var(--fg); font-variant-numeric: tabular-nums; }
 .links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
 .links a { text-decoration: none; }
-.links a:hover { color: var(--accent); }
+.links a:hover { color: var(--hover); }
 
 /* styles */
 .styles { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -167,21 +172,21 @@ details td + td { text-align: right; color: var(--fg); font-variant-numeric: tab
 .fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 50;
   display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px 13px 16px; border-radius: 999px;
   background: var(--fg); color: var(--bg); text-decoration: none; font-size: 15px; font-weight: 700;
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
-.fab:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(0,0,0,.5); }
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease, color .15s ease; }
+.fab:hover { color: var(--fab-hover); box-shadow: 0 14px 34px -10px rgba(0,0,0,.5); }
 .fab:active { transform: translateY(0) scale(.97); }
 .fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .fab svg { width: 18px; height: 18px; flex: none; }
 .fab small { font-weight: 400; opacity: .7; font-size: 12px; }
 @media (max-width: 480px) { .fab small { display: none; } .fab { padding: 12px 16px 12px 14px; } }
-@media (prefers-reduced-motion: reduce) { .fab { transition: none; } .fab:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fab { transition: none; }  }
 
 /* downloads */
 .dls { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .dl { display: grid; grid-template-columns: 1fr auto 24px; gap: 16px; text-decoration: none; border-top: 1px solid var(--line); padding: 12px 0; font-size: 20px; align-items: baseline; }
 .dl:last-child { border-bottom: 1px solid var(--line); }
 .dl .mute { font-size: 13px; }
-.dl:hover { color: var(--accent); }
+.dl:hover { color: var(--hover); }
 pre { background: var(--soft); padding: 16px; border-radius: 4px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; }
 footer { border-top: 1px solid var(--line); padding: 28px 0 96px; color: var(--mute); font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
 footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
@@ -193,10 +198,10 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
 }
 @media (max-width: 480px) {
   .wrap { padding: 0 16px; }
-  header .wrap { gap: 12px; }
+  header .wrap { gap: 8px; }
   header .crumb { display: none; }
-  .theme .lbl { display: none; }
-  .theme { padding: 6px; }
+  .theme .lbl, .gh .lbl { display: none; }
+  .theme, .gh { padding: 6px; }
 }
 </style>
 </head>
@@ -206,6 +211,10 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
     <a class="name" href="#top">Global Currency Sans</a>
     <span class="crumb">Variable font | 4 weights</span>
     <span class="spacer"></span>
+    <a class="gh" href="https://github.com/untopic/global-currency-sans" aria-label="Source code on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="lbl">GitHub</span>
+    </a>
     <span class="pick">
       <select id="jump" aria-label="Go to section">
         <option value="">Sections</option>
@@ -226,7 +235,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
 
 <main class="wrap" id="top">
   <div class="hero">
-    <h1>Global Currency Sans</h1>
+    <h1><span class="globe" aria-hidden="true">&#x1F310;&#xFE0E;</span> Global Currency Sans</h1>
     <p class="signs" aria-label="Currency signs in a weight animation"><span>⃃$€£¥₹₽₿</span></p>
   </div>
 
@@ -241,8 +250,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
             <tr><td>Format</td><td>Variable TTF / WOFF2, static TTF / WOFF2</td></tr>
             <tr><td>Weight axis</td><td>300–900</td></tr>
             <tr><td>Static weights</td><td>Light, Regular, Bold, Black</td></tr>
-            <tr><td>Glyph count</td><td>7,687</td></tr>
-            <tr><td>Characters</td><td>4,592</td></tr>
+            <tr><td>Glyph count</td><td>7,688</td></tr>
+            <tr><td>Characters</td><td>4,593</td></tr>
             <tr><td>Unicode currency signs</td><td>66 of 67</td></tr>
             <tr><td>Units per em</td><td>1000</td></tr>
           </table></div>
@@ -253,7 +262,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
         </details>
         <details>
           <summary>Web font file sizes</summary>
-          <div class="body"><table><tr><td>Variable (300–900)</td><td>1,150 KB</td></tr><tr><td>Light 300</td><td>428 KB</td></tr><tr><td>Regular 400</td><td>413 KB</td></tr><tr><td>Bold 700</td><td>426 KB</td></tr><tr><td>Black 900</td><td>419 KB</td></tr></table></div>
+          <div class="body"><table><tr><td>Variable (300–900)</td><td>1,150 KB</td></tr><tr><td>Light 300</td><td>428 KB</td></tr><tr><td>Regular 400</td><td>414 KB</td></tr><tr><td>Bold 700</td><td>427 KB</td></tr><tr><td>Black 900</td><td>419 KB</td></tr></table></div>
         </details>
         <details>
           <summary>Credits & licence</summary>
@@ -335,7 +344,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
   <section id="download">
     <h2>Download</h2>
     <div class="dls">
-      <div><a class="dl" href="download/GlobalCurrencySans-VF.ttf" download><span>Variable font</span><span class="mute">3,295 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Light.ttf" download><span>Light 300</span><span class="mute">1,402 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Regular.ttf" download><span>Regular 400</span><span class="mute">1,399 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Bold.ttf" download><span>Bold 700</span><span class="mute">1,402 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Black.ttf" download><span>Black 900</span><span class="mute">1,402 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/OFL.txt" download><span>Licence</span><span class="mute">SIL OFL 1.1</span><span aria-hidden="true">↓</span></a></div>
+      <div><a class="dl" href="download/GlobalCurrencySans-VF.ttf" download><span>Variable font</span><span class="mute">3,296 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Light.ttf" download><span>Light 300</span><span class="mute">1,402 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Regular.ttf" download><span>Regular 400</span><span class="mute">1,399 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Bold.ttf" download><span>Bold 700</span><span class="mute">1,403 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/GlobalCurrencySans-Black.ttf" download><span>Black 900</span><span class="mute">1,402 KB TTF</span><span aria-hidden="true">↓</span></a><a class="dl" href="download/OFL.txt" download><span>Licence</span><span class="mute">SIL OFL 1.1</span><span aria-hidden="true">↓</span></a></div>
       <div>
         <p class="mute" style="margin-top:0">Use on the web</p>
 <pre>@font-face {
@@ -362,7 +371,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
   </footer>
 </main>
 
-<a class="fab" href="download/GlobalCurrencySans.zip" download aria-label="Download all fonts (zip, 6,827 KB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download fonts <small>6,827 KB</small></a>
+<a class="fab" href="download/GlobalCurrencySans.zip" download aria-label="Download all fonts (zip, 6,829 KB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download fonts <small>6,829 KB</small></a>
 <script>
 const DATA = {"groups": [["Unicode currency signs", [{"c": "$", "u": "U+0024", "n": "Dollar Sign", "use": "USD, CAD, AUD, NZD, HKD, SGD, MXN, ARS, CLP, COP, ... (30+ currencies)", "new": false}, {"c": "¢", "u": "U+00A2", "n": "Cent Sign", "use": "1/100 of dollar and other units", "new": false}, {"c": "£", "u": "U+00A3", "n": "Pound Sign", "use": "GBP, EGP, FKP, GIP, SHP, SSP, SYP, LBP", "new": false}, {"c": "¤", "u": "U+00A4", "n": "Currency Sign", "use": "placeholder when no specific sign is available", "new": false}, {"c": "¥", "u": "U+00A5", "n": "Yen Sign", "use": "JPY, CNY", "new": false}, {"c": "֏", "u": "U+058F", "n": "Armenian Dram Sign", "use": "AMD", "new": false}, {"c": "؋", "u": "U+060B", "n": "Afghani Sign", "use": "AFN", "new": false}, {"c": "߾", "u": "U+07FE", "n": "Nko Dorome Sign", "use": "West African dorome (5 CFA francs), N'Ko script", "new": false}, {"c": "߿", "u": "U+07FF", "n": "Nko Taman Sign", "use": "West African taman, N'Ko script", "new": false}, {"c": "৲", "u": "U+09F2", "n": "Bengali Rupee Mark", "use": "historic Bengali rupee", "new": false}, {"c": "৳", "u": "U+09F3", "n": "Bengali Rupee Sign", "use": "BDT", "new": false}, {"c": "৻", "u": "U+09FB", "n": "Bengali Ganda Mark", "use": "historic Bengali currency unit", "new": false}, {"c": "૱", "u": "U+0AF1", "n": "Gujarati Rupee Sign", "use": "historic Gujarati rupee", "new": false}, {"c": "௹", "u": "U+0BF9", "n": "Tamil Rupee Sign", "use": "Tamil rupee", "new": false}, {"c": "฿", "u": "U+0E3F", "n": "Thai Currency Symbol Baht", "use": "THB", "new": false}, {"c": "៛", "u": "U+17DB", "n": "Khmer Currency Symbol Riel", "use": "KHR", "new": false}, {"c": "₡", "u": "U+20A1", "n": "Colon Sign", "use": "CRC, historic SVC", "new": false}, {"c": "₢", "u": "U+20A2", "n": "Cruzeiro Sign", "use": "historic Brazilian cruzeiro", "new": false}, {"c": "₣", "u": "U+20A3", "n": "French Franc Sign", "use": "historic FRF", "new": false}, {"c": "₤", "u": "U+20A4", "n": "Lira Sign", "use": "historic Italian lira; sometimes used for GBP", "new": false}, {"c": "₥", "u": "U+20A5", "n": "Mill Sign", "use": "1/1000 of a dollar", "new": false}, {"c": "₦", "u": "U+20A6", "n": "Naira Sign", "use": "NGN", "new": false}, {"c": "₧", "u": "U+20A7", "n": "Peseta Sign", "use": "historic ESP", "new": false}, {"c": "₨", "u": "U+20A8", "n": "Rupee Sign", "use": "PKR, LKR, MUR, NPR, SCR", "new": false}, {"c": "₩", "u": "U+20A9", "n": "Won Sign", "use": "KRW, KPW", "new": false}, {"c": "₪", "u": "U+20AA", "n": "New Sheqel Sign", "use": "ILS", "new": false}, {"c": "₫", "u": "U+20AB", "n": "Dong Sign", "use": "VND", "new": false}, {"c": "€", "u": "U+20AC", "n": "Euro Sign", "use": "EUR", "new": false}, {"c": "₭", "u": "U+20AD", "n": "Kip Sign", "use": "LAK", "new": false}, {"c": "₮", "u": "U+20AE", "n": "Tugrik Sign", "use": "MNT", "new": false}, {"c": "₯", "u": "U+20AF", "n": "Drachma Sign", "use": "historic GRD", "new": false}, {"c": "₰", "u": "U+20B0", "n": "German Penny Sign", "use": "historic", "new": false}, {"c": "₱", "u": "U+20B1", "n": "Peso Sign", "use": "PHP, historic CUP", "new": false}, {"c": "₲", "u": "U+20B2", "n": "Guarani Sign", "use": "PYG", "new": false}, {"c": "₳", "u": "U+20B3", "n": "Austral Sign", "use": "historic ARA; also used for Cardano (ADA)", "new": false}, {"c": "₴", "u": "U+20B4", "n": "Hryvnia Sign", "use": "UAH", "new": false}, {"c": "₵", "u": "U+20B5", "n": "Cedi Sign", "use": "GHS", "new": false}, {"c": "₶", "u": "U+20B6", "n": "Livre Tournois Sign", "use": "historic French livre", "new": false}, {"c": "₷", "u": "U+20B7", "n": "Spesmilo Sign", "use": "historic Esperanto currency", "new": false}, {"c": "₸", "u": "U+20B8", "n": "Tenge Sign", "use": "KZT", "new": false}, {"c": "₹", "u": "U+20B9", "n": "Indian Rupee Sign", "use": "INR", "new": false}, {"c": "₺", "u": "U+20BA", "n": "Turkish Lira Sign", "use": "TRY", "new": false}, {"c": "₻", "u": "U+20BB", "n": "Nordic Mark Sign", "use": "historic Danish/Norwegian mark", "new": false}, {"c": "₼", "u": "U+20BC", "n": "Manat Sign", "use": "AZN", "new": false}, {"c": "₽", "u": "U+20BD", "n": "Ruble Sign", "use": "RUB", "new": false}, {"c": "₾", "u": "U+20BE", "n": "Lari Sign", "use": "GEL", "new": false}, {"c": "₿", "u": "U+20BF", "n": "Bitcoin Sign", "use": "BTC", "new": false}, {"c": "⃀", "u": "U+20C0", "n": "Som Sign", "use": "KGS", "new": false}, {"c": "⃁", "u": "U+20C1", "n": "Saudi Riyal Sign", "use": "SAR (Unicode 17.0)", "new": true}, {"c": "⃂", "u": "U+20C2", "n": "Rufiyaa Sign", "use": "MVR (Unicode 18.0)", "new": true}, {"c": "⃃", "u": "U+20C3", "n": "Uae Dirham Sign", "use": "AED (Unicode 18.0)", "new": true}, {"c": "⃄", "u": "U+20C4", "n": "Omani Rial Sign", "use": "OMR (Unicode 18.0)", "new": true}, {"c": "꠸", "u": "U+A838", "n": "North Indic Rupee Mark", "use": "historic North Indic accounting", "new": false}, {"c": "﷼", "u": "U+FDFC", "n": "Rial Sign", "use": "IRR, YER, historic OMR/SAR usage", "new": false}, {"c": "﹩", "u": "U+FE69", "n": "Small Dollar Sign", "use": "compatibility form", "new": false}, {"c": "＄", "u": "U+FF04", "n": "Fullwidth Dollar Sign", "use": "East Asian full-width form", "new": false}, {"c": "￠", "u": "U+FFE0", "n": "Fullwidth Cent Sign", "use": "East Asian full-width form", "new": false}, {"c": "￡", "u": "U+FFE1", "n": "Fullwidth Pound Sign", "use": "East Asian full-width form", "new": false}, {"c": "￥", "u": "U+FFE5", "n": "Fullwidth Yen Sign", "use": "East Asian full-width form", "new": false}, {"c": "￦", "u": "U+FFE6", "n": "Fullwidth Won Sign", "use": "East Asian full-width form", "new": false}, {"c": "𑿝", "u": "U+11FDD", "n": "Tamil Sign Kaacu", "use": "historic Tamil coin", "new": false}, {"c": "𑿞", "u": "U+11FDE", "n": "Tamil Sign Panam", "use": "historic Tamil coin", "new": false}, {"c": "𑿟", "u": "U+11FDF", "n": "Tamil Sign Pon", "use": "historic Tamil gold coin", "new": false}, {"c": "𑿠", "u": "U+11FE0", "n": "Tamil Sign Varaakan", "use": "historic Tamil pagoda coin", "new": false}, {"c": "𞋿", "u": "U+1E2FF", "n": "Wancho Ngun Sign", "use": "Wancho currency sign", "new": false}, {"c": "𞲰", "u": "U+1ECB0", "n": "Indic Siyaq Rupee Mark", "use": "historic Indic Siyaq accounting", "new": false}]], ["Other currency signs", [{"c": "ƒ", "u": "U+0192", "n": "Florin / guilder", "use": "AWG, historic ANG and NLG"}, {"c": "ℳ", "u": "U+2133", "n": "Mark (Reichsmark)", "use": "historic German mark"}, {"c": "Ξ", "u": "U+039E", "n": "Ether (Greek Xi)", "use": "ETH"}, {"c": "Ł", "u": "U+0141", "n": "Litecoin", "use": "LTC"}, {"c": "ɱ", "u": "U+0271", "n": "Monero", "use": "XMR"}, {"c": "Ð", "u": "U+00D0", "n": "Dogecoin", "use": "DOGE"}, {"c": "Đ", "u": "U+0110", "n": "Dong (letter form)", "use": "VND, alternate to ₫"}, {"c": "元", "u": "U+5143", "n": "Yuan (CJK ideograph)", "use": "CNY, HKD, TWD, MOP"}, {"c": "圆", "u": "U+5706", "n": "Yuan, simplified (CJK ideograph)", "use": "CNY"}, {"c": "圓", "u": "U+5713", "n": "Yuan, traditional (CJK ideograph)", "use": "TWD, HKD, MOP"}, {"c": "円", "u": "U+5186", "n": "Yen (CJK ideograph)", "use": "JPY"}, {"c": "銭", "u": "U+92AD", "n": "Sen (CJK ideograph)", "use": "1/100 yen"}, {"c": "角", "u": "U+89D2", "n": "Jiao (CJK ideograph)", "use": "1/10 yuan"}, {"c": "块", "u": "U+5757", "n": "Kuai (CJK ideograph)", "use": "colloquial yuan"}, {"c": "원", "u": "U+C6D0", "n": "Won (Hangul)", "use": "KRW, KPW"}, {"c": "전", "u": "U+C804", "n": "Jeon (Hangul)", "use": "1/100 won"}, {"c": "࢐", "u": "U+0890", "n": "Arabic pound mark above", "use": "Egyptian / Sudanese pound, Arabic script"}, {"c": "࢑", "u": "U+0891", "n": "Arabic piastre mark above", "use": "Egyptian piastre, Arabic script"}, {"c": "৴", "u": "U+09F4", "n": "Bengali currency numerator one", "use": "historic Bengali fractions"}, {"c": "৵", "u": "U+09F5", "n": "Bengali currency numerator two", "use": "historic Bengali fractions"}, {"c": "৶", "u": "U+09F6", "n": "Bengali currency numerator three", "use": "historic Bengali fractions"}, {"c": "৷", "u": "U+09F7", "n": "Bengali currency numerator four", "use": "historic Bengali fractions"}, {"c": "৸", "u": "U+09F8", "n": "Bengali currency numerator one less than the denominator", "use": "historic Bengali fractions"}, {"c": "৹", "u": "U+09F9", "n": "Bengali currency denominator sixteen", "use": "historic Bengali fractions"}, {"c": "🄏", "u": "U+1F10F", "n": "Circled dollar sign with overlaid backslash", "use": "'no charge' / free"}]], ["Figures", [{"c": "0", "u": "U+0030", "n": "Zero", "use": ""}, {"c": "1", "u": "U+0031", "n": "One", "use": ""}, {"c": "2", "u": "U+0032", "n": "Two", "use": ""}, {"c": "3", "u": "U+0033", "n": "Three", "use": ""}, {"c": "4", "u": "U+0034", "n": "Four", "use": ""}, {"c": "5", "u": "U+0035", "n": "Five", "use": ""}, {"c": "6", "u": "U+0036", "n": "Six", "use": ""}, {"c": "7", "u": "U+0037", "n": "Seven", "use": ""}, {"c": "8", "u": "U+0038", "n": "Eight", "use": ""}, {"c": "9", "u": "U+0039", "n": "Nine", "use": ""}, {"c": ".", "u": "U+002E", "n": "Full stop", "use": ""}, {"c": ",", "u": "U+002C", "n": "Comma", "use": ""}, {"c": "%", "u": "U+0025", "n": "Percent", "use": ""}, {"c": "+", "u": "U+002B", "n": "Plus", "use": ""}, {"c": "−", "u": "U+2212", "n": "Minus", "use": ""}, {"c": "×", "u": "U+00D7", "n": "Multiply", "use": ""}, {"c": "÷", "u": "U+00F7", "n": "Divide", "use": ""}, {"c": "=", "u": "U+003D", "n": "Equals", "use": ""}]]]};
 const root = document.documentElement;

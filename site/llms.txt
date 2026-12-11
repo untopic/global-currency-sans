@@ -9,7 +9,7 @@ Key facts:
 - Coverage: 66 of 67 Unicode 18.0 currency signs (General Category Sc; only the historic U+20A0 euro-currency sign is left out on purpose), the symbols and local abbreviations of all 155 active ISO 4217 currencies, and crypto signs (₿ Ξ Ł ɱ).
 - Formats: variable TTF and WOFF2 (weight axis 300–900), static Light 300, Regular 400, Bold 700, Black 900.
 - License: SIL Open Font License 1.1. Free for personal and commercial use.
-- Glyphs: 7,687; mapped characters: 4,592.
+- Glyphs: 7,688; mapped characters: 4,593.
 - Unicode currency signs in the font: $ ¢ £ ¤ ¥ ֏ ؋ ߾ ߿ ৲ ৳ ৻ ૱ ௹ ฿ ៛ ₡ ₢ ₣ ₤ ₥ ₦ ₧ ₨ ₩ ₪ ₫ € ₭ ₮ ₯ ₰ ₱ ₲ ₳ ₴ ₵ ₶ ₷ ₸ ₹ ₺ ₻ ₼ ₽ ₾ ₿ ⃀ ⃁ ⃂ ⃃ ⃄ ꠸ ﷼ ﹩ ＄ ￠ ￡ ￥ ￦ 𑿝 𑿞 𑿟 𑿠 𞋿 𞲰
 - Other currency signs in the font: ƒ, ℳ, Ξ, Ł, ɱ, Ð, Đ, 元, 圆, 圓, 円, 銭, 角, 块, 원, 전, ࢐, ࢑, ৴, ৵, ৶, ৷, ৸, ৹, 🄏
 
