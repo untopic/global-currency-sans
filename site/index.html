@@ -72,6 +72,8 @@ header .gh, header .pick, header .theme { flex: none; }
 header .crumb { color: var(--mute); white-space: nowrap; }
 header .spacer { flex: 1; }
 .globe { font-family: "GCS", sans-serif; font-variant-emoji: text; }
+/* the globe is wider than the G: scale it to the G's width, centred on the capitals */
+.hero h1 .globe { font-size: .87em; position: relative; top: -.054em; }
 .gh { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 8px; text-decoration: none; }
 .gh svg { width: 16px; height: 16px; }
 .gh:hover { color: var(--hover); }
