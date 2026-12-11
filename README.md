@@ -7,7 +7,7 @@
 <a href="https://untopic.github.io/global-currency-sans/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
-    <img src="docs/screenshots/hero.png" alt="Global Currency Sans website: the family name set large above the dirham, dollar, euro, pound, yen, rupee, ruble and baht signs">
+    <img src="docs/screenshots/hero.png" alt="Global Currency Sans website: a globe and the family name set large above the dirham, dollar, euro, pound, yen, rupee, ruble and baht signs">
   </picture>
 </a>
 
@@ -93,6 +93,10 @@ only show correctly where this font is loaded.
   [`build/new_signs.py`](build/new_signs.py) after the official central bank
   designs, with stems and bars measured from the base design at each weight, so
   they interpolate across the variable axis.
+- **Globe.** U+1F310 🌐 GLOBE WITH MERIDIANS is drawn as a monoline icon after
+  the [Lucide](https://lucide.dev/icons/globe) globe (ISC licence), at cap height
+  in every weight. Add U+FE0E after it (`&#x1F310;&#xFE0E;`) so browsers use the
+  font instead of a colour emoji.
 
 ### Not included
 
@@ -108,7 +112,8 @@ lists of GlyphView, Wise, symbl.cc, type.today, Google Noto, Font Awesome and
 
 ## Preview
 
-The website is live at **https://untopic.github.io/global-currency-sans/**.
+The website is live at **https://untopic.github.io/global-currency-sans/**, with a
+link back to this repository in its top bar.
 
 **Specimens:** prices in every weight, from Light to Black.
 
@@ -163,7 +168,7 @@ works as a test.
 ```
 build/
   build.py           subset, instance and merge the sources -> fonts/
-  new_signs.py       parametric drawings of U+20C1–U+20C4
+  new_signs.py       parametric drawings of U+20C1–U+20C4 and the U+1F310 globe
   currency_data.py   the currency symbol list (Unicode, ISO 4217, crypto)
   generate.py        CURRENCY_SYMBOLS.md, data/, SOURCE_COVERAGE.md + coverage check
   specimen.py        specimen/index.html
