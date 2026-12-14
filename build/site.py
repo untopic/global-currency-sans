@@ -267,22 +267,35 @@ section > h2 { font-size: 15px; font-weight: 500; margin: 0 0 28px; }
 header { position: sticky; top: 0; z-index: 20; background: var(--bg); transition: background .2s; }
 header .wrap { display: flex; align-items: center; gap: 22px; height: 52px; }
 header .name { font-weight: 500; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-header .gh, header .pick, header .theme { flex: none; }
+header .pill { flex: none; }
 header .crumb { color: var(--mute); white-space: nowrap; }
 header .spacer { flex: 1; }
 .globe { font-family: "GCS", sans-serif; font-variant-emoji: text; }
 /* the globe is wider than the G: scale it to the G's width, centred on the capitals */
 .hero h1 .globe { font-size: .87em; position: relative; top: -.054em; }
-.gh { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 8px; text-decoration: none; }
-.gh svg { width: 16px; height: 16px; }
-.gh:hover { color: var(--hover); }
-.pick { position: relative; display: inline-flex; }
-.pick select { appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 28px 4px 12px; cursor: pointer; }
-.pick select option { background: var(--bg); color: var(--fg); }
-.pick::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.3px 1.3px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
-.theme { display: inline-flex; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 7px; cursor: pointer; }
-.theme svg { width: 16px; height: 16px; }
-.theme:hover, .pick select:hover { color: var(--hover); }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--soft); color: var(--fg); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .12s ease-out; }
+.pill:hover { background: var(--line); }
+.pill svg { width: 16px; height: 16px; }
+.theme { padding: 6px 10px; }
+.pick { justify-content: space-between; }
+.pick::after { content: ""; width: 7px; height: 7px; margin: -4px 2px 0 4px; border: solid currentColor; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); }
+#jump { min-width: 126px; }
+#gw { margin-left: 6px; }
+
+/* dropdown panel: a popover, placed under the button that opens it */
+.panel { width: min(240px, 100vw - 32px); padding: 10px; border: 0; border-radius: 20px; background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line), 0 16px 48px #00000018; }
+.panel a, .panel button { display: flex; gap: 14px; width: 100%; padding: 9px 12px; border: 0; border-radius: 12px; background: none; text-align: left; text-decoration: none; cursor: pointer; }
+.panel :is(a, button):is(:hover, [aria-current]) { background: var(--soft); }
+.panel span { color: var(--mute); font-variant-numeric: tabular-nums; }
+/* without anchor positioning the browser centres the panel on the screen */
+@supports (position-area: bottom) {
+  .panel { inset: auto; margin: 8px 0; position-area: bottom span-right; }
+  #jumpPanel { position-area: bottom span-left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel { transition: opacity .14s ease-out, transform .14s ease-out; }
+  @starting-style { .panel:popover-open { opacity: 0; transform: translateY(-6px); } }
+}
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* hero */
@@ -402,7 +415,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
   header .wrap { gap: 8px; }
   header .crumb { display: none; }
   .gh .lbl { display: none; }
-  .theme, .gh { padding: 6px; }
+  .gh { padding: 6px 10px; }
 }
 </style>
 </head>
@@ -412,22 +425,20 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
     <a class="name" href="#top">Global Currency Sans</a>
     <span class="crumb">Variable font | 4 weights</span>
     <span class="spacer"></span>
-    <a class="gh" href="%%REPO%%" aria-label="Source code on GitHub">
+    <a class="pill gh" href="%%REPO%%" aria-label="Source code on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       <span class="lbl">GitHub</span>
     </a>
-    <span class="pick">
-      <select id="jump" aria-label="Go to section">
-        <option value="">Sections</option>
-        <option value="information">Information</option>
-        <option value="styles">Styles</option>
-        <option value="specimens">Specimens</option>
-        <option value="tester">Type tester</option>
-        <option value="glyphs">Glyphs</option>
-        <option value="download">Download</option>
-      </select>
-    </span>
-    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+    <button class="pill pick" id="jump" type="button" popovertarget="jumpPanel" aria-label="Sections">Sections</button>
+    <nav class="panel" id="jumpPanel" popover aria-label="Sections">
+      <a href="#information">Information</a>
+      <a href="#styles">Styles</a>
+      <a href="#specimens">Specimens</a>
+      <a href="#tester">Type tester</a>
+      <a href="#glyphs">Glyphs</a>
+      <a href="#download">Download</a>
+    </nav>
+    <button class="pill theme" id="theme" type="button" aria-label="Switch to dark mode">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
     </button>
   </div>
@@ -520,7 +531,13 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
   <section id="glyphs">
     <h2>Glyphs</h2>
     <div class="gtools">
-      <label>Weight <span class="pick"><select id="gw" aria-label="Glyph weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="700">Bold</option><option value="900">Black</option></select></span></label>
+      <span>Weight <button class="pill pick" id="gw" type="button" popovertarget="gwPanel" aria-label="Glyph weight: Regular">Regular</button></span>
+      <div class="panel" id="gwPanel" popover role="group" aria-label="Glyph weight">
+        <button type="button" value="300" popovertarget="gwPanel" popovertargetaction="hide"><span>300</span>Light</button>
+        <button type="button" value="400" popovertarget="gwPanel" popovertargetaction="hide" aria-current="true"><span>400</span>Regular</button>
+        <button type="button" value="700" popovertarget="gwPanel" popovertargetaction="hide"><span>700</span>Bold</button>
+        <button type="button" value="900" popovertarget="gwPanel" popovertargetaction="hide"><span>900</span>Black</button>
+      </div>
       <label class="switch"><input type="checkbox" id="outline"> Show outlines</label>
     </div>
     <div class="gl">
@@ -592,19 +609,22 @@ mq.addEventListener("change", paintThemeBtn);
 paintThemeBtn();
 
 /* section jump */
-const jump = document.getElementById("jump");
-const spySections = [...jump.options].filter(o => o.value).map(o => document.getElementById(o.value));
-jump.addEventListener("change", e => {
-  if (e.target.value) document.getElementById(e.target.value).scrollIntoView();
-});
-/* the select shows the section being read: the last one whose top has
+const jump = document.getElementById("jump"), jumpPanel = document.getElementById("jumpPanel");
+const jumpLinks = [...jumpPanel.querySelectorAll("a")];
+const spySections = jumpLinks.map(a => document.querySelector(a.hash));
+jumpPanel.addEventListener("click", e => { if (e.target.closest("a")) jumpPanel.hidePopover(); });
+/* the button shows the section being read: the last one whose top has
    passed a line just under the sticky header ("Sections" above the first) */
 function spy() {
   const line = document.querySelector("header").offsetHeight + innerHeight * 0.25;
   let cur = "";
   for (const sec of spySections) if (sec.getBoundingClientRect().top <= line) cur = sec.id;
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = spySections.at(-1).id;
-  if (jump.value !== cur) jump.value = cur;
+  const link = jumpLinks.find(a => a.hash === "#" + cur), name = link ? link.textContent : "Sections";
+  if (jump.textContent === name) return;
+  jump.textContent = name;
+  jump.setAttribute("aria-label", link ? `Go to section, now at ${name}` : "Sections");
+  for (const a of jumpLinks) a === link ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
 }
 let spyQueued = false;
 addEventListener("scroll", () => {
@@ -667,9 +687,14 @@ function layoutStage() {
   stage.querySelectorAll(".m").forEach(m => { m.style.top = (base - (+m.dataset.v) * fs / 1000) + "px"; });
 }
 new ResizeObserver(layoutStage).observe(stage);
-document.getElementById("gw").addEventListener("change", e => {
-  gbig.style.fontWeight = e.target.value;
-  gset.style.fontWeight = e.target.value;
+document.getElementById("gwPanel").addEventListener("click", e => {
+  const b = e.target.closest("button"), gw = document.getElementById("gw");
+  if (!b) return;
+  gbig.style.fontWeight = gset.style.fontWeight = b.value;
+  gw.textContent = b.lastChild.textContent;
+  gw.setAttribute("aria-label", `Glyph weight: ${gw.textContent}`);
+  e.currentTarget.querySelector("[aria-current]").removeAttribute("aria-current");
+  b.setAttribute("aria-current", "true");
 });
 document.getElementById("outline").addEventListener("change", e => gbig.classList.toggle("outline", e.target.checked));
 </script>
