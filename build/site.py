@@ -279,7 +279,7 @@ header .spacer { flex: 1; }
 .pick { position: relative; display: inline-flex; }
 .pick select { appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 28px 4px 12px; cursor: pointer; }
 .pick select option { background: var(--bg); color: var(--fg); }
-.pick::after { content: "↓"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.pick::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.3px 1.3px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 .theme { display: inline-flex; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 7px; cursor: pointer; }
 .theme svg { width: 16px; height: 16px; }
 .theme:hover, .pick select:hover { color: var(--hover); }
