@@ -279,8 +279,8 @@ header .spacer { flex: 1; }
 .pick { position: relative; display: inline-flex; }
 .pick select { appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 28px 4px 12px; cursor: pointer; }
 .pick select option { background: var(--bg); color: var(--fg); }
-.pick::after { content: "↕"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 11px; pointer-events: none; }
-.theme { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px 4px 8px; cursor: pointer; }
+.pick::after { content: "↓"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.theme { display: inline-flex; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 7px; cursor: pointer; }
 .theme svg { width: 16px; height: 16px; }
 .theme:hover, .pick select:hover { color: var(--hover); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -401,7 +401,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
   .wrap { padding: 0 16px; }
   header .wrap { gap: 8px; }
   header .crumb { display: none; }
-  .theme .lbl, .gh .lbl { display: none; }
+  .gh .lbl { display: none; }
   .theme, .gh { padding: 6px; }
 }
 </style>
@@ -429,7 +429,6 @@ footer a { text-decoration: none; } footer a:hover { color: var(--fg); }
     </span>
     <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
-      <span class="lbl" id="themeLbl">Dark</span>
     </button>
   </div>
 </header>
@@ -578,13 +577,11 @@ const DATA = %%DATA%%;
 const root = document.documentElement;
 
 /* theme: follows the system until the visitor picks one */
-const themeBtn = document.getElementById("theme"), themeLbl = document.getElementById("themeLbl");
+const themeBtn = document.getElementById("theme");
 const mq = matchMedia("(prefers-color-scheme: dark)");
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
 function paintThemeBtn() {
-  const next = isDark() ? "Light" : "Dark";
-  themeLbl.textContent = next;
-  themeBtn.setAttribute("aria-label", `Switch to ${next.toLowerCase()} mode`);
+  themeBtn.setAttribute("aria-label", `Switch to ${isDark() ? "light" : "dark"} mode`);
 }
 themeBtn.addEventListener("click", () => {
   root.dataset.theme = isDark() ? "light" : "dark";
